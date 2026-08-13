@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEMP GLOBAL — Asset & Wealth Management</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #A8843C;
+  --gold-light: #F0D890;
+  --gold-dark: #8B6B2C;
+  --bronze: #8B6B2C;
+  --navy: #001830;
+  --navy-light: #0C3048;
+  --navy-dark: #000C18;
+  --ivory: #F5F0E8;
+  --ivory-dark: #EDE5D8;
+  --charcoal: #2C2C2C;
+  --slate: #6B7B8D;
+  --white: #FFFFFF;
+  --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--charcoal);
+  background: var(--ivory);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: 'Playfair Display', serif;
+}
+
+.text-gold { color: var(--gold) !important; }
+.text-ivory { color: var(--ivory) !important; }
+.text-slate { color: var(--slate) !important; }
+.bg-navy { background-color: var(--navy) !important; }
+.bg-ivory { background-color: var(--ivory) !important; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(200,148,62,0.1); }
+  50% { box-shadow: 0 0 40px rgba(200,148,62,0.25); }
+}
+
+.animate { opacity: 0; }
+.animate.fadeInUp  { animation: fadeInUp 0.7s ease forwards; }
+.animate.fadeInLeft { animation: fadeInLeft 0.7s ease forwards; }
+.animate.fadeInRight { animation: fadeInRight 0.7s ease forwards; }
+.animate.scaleIn   { animation: scaleIn 0.6s ease forwards; }
+.animate.delay-1 { animation-delay: 0.15s; }
+.animate.delay-2 { animation-delay: 0.3s; }
+.animate.delay-3 { animation-delay: 0.45s; }
+.animate.delay-4 { animation-delay: 0.6s; }
+
+/* ===== TOP BAR ===== */
+.top-bar {
+  background: var(--navy-dark);
+  padding: 8px 0;
+  font-size: 0.82rem;
+  border-bottom: 1px solid rgba(200,148,62,0.08);
+  position: relative;
+  z-index: 1031;
+}
+.top-bar a {
+  color: var(--slate);
+  text-decoration: none;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.top-bar a:hover { color: var(--gold); }
+.top-bar .divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(255,255,255,0.08);
+  display: inline-block;
+  margin: 0 12px;
+}
+.lang-btn {
+  background: transparent;
+  border: 1px solid rgba(107,123,141,0.3);
+  color: var(--slate);
+  padding: 2px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+  font-family: 'Inter', sans-serif;
+}
+.lang-btn.active, .lang-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(200,148,62,0.08);
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: rgba(0,24,48,0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 8px 0;
+  transition: var(--transition);
+  border-bottom: 1px solid rgba(168,132,60,0.08);
+}
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.navbar-brand .logo-img {
+  height: 90px;
+  width: auto;
+}
+.nav-link {
+  color: rgba(255,255,255,0.75) !important;
+  font-weight: 400;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 14px !important;
+  border-radius: 4px;
+  transition: var(--transition);
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 14px;
+  right: 14px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after { transform: scaleX(1); }
+.nav-link:hover { color: var(--gold) !important; background: rgba(200,148,62,0.05); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--white) !important;
+  border-radius: 4px;
+  padding: 8px 22px !important;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.nav-cta::after { display: none; }
+.nav-cta:hover {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold)) !important;
+  color: var(--navy) !important;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 95vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--navy-dark);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(135deg, rgba(13,27,38,0.92) 0%, rgba(22,43,60,0.75) 40%, rgba(13,27,38,0.85) 100%),
+    linear-gradient(180deg, rgba(13,27,38,0.3) 0%, transparent 50%, rgba(13,27,38,0.6) 100%);
+}
+.hero-overlay::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 120px;
+  background: linear-gradient(to top, var(--ivory), transparent);
+}
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.03;
+  background-image:
+    radial-gradient(circle at 25px 25px, rgba(200,148,62,0.5) 1px, transparent 0);
+  background-size: 60px 60px;
+}
+.hero-gold-accent {
+  position: absolute;
+  top: 15%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(200,148,62,0.08) 0%, transparent 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 120px 0 80px;
+}
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--gold);
+  border: 1px solid rgba(200,148,62,0.2);
+  padding: 6px 18px;
+  border-radius: 20px;
+  margin-bottom: 28px;
+  background: rgba(200,148,62,0.06);
+}
+.hero-tag .dot {
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+  animation: pulse-glow 2s ease infinite;
+}
+.hero h1 {
+  font-size: 3.6rem;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+.hero h1 .highlight {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-lead {
+  font-size: 1.05rem;
+  color: rgba(255,255,255,0.55);
+  max-width: 580px;
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+.hero-cta-group {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 36px;
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--white) !important;
+  border: none;
+  padding: 14px 34px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.btn-gold:hover::before { opacity: 1; }
+.btn-gold span { position: relative; z-index: 1; }
+.btn-gold i { position: relative; z-index: 1; }
+.btn-outline-gold {
+  background: transparent;
+  color: var(--gold) !important;
+  border: 1px solid rgba(200,148,62,0.4);
+  padding: 14px 34px;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn-outline-gold:hover {
+  background: rgba(200,148,62,0.1);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* Hero Stats Cards */
+.hero-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: rgba(200,148,62,0.08);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 60px;
+  border: 1px solid rgba(200,148,62,0.1);
+}
+.hero-stat-card {
+  background: rgba(22,43,60,0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 28px 22px;
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+}
+.hero-stat-card:hover {
+  background: rgba(22,43,60,0.9);
+}
+.hero-stat-card:hover .stat-icon {
+  color: var(--gold-light);
+}
+.stat-icon {
+  font-size: 1.3rem;
+  color: var(--gold);
+  margin-bottom: 10px;
+  transition: var(--transition);
+}
+.stat-label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--slate);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  color: var(--gold);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.stat-divider {
+  position: absolute;
+  right: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 1px;
+  background: rgba(200,148,62,0.1);
+}
+.hero-stat-card:last-child .stat-divider { display: none; }
+
+/* ===== SECTION COMMON ===== */
+section { position: relative; }
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--gold);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+.section-label .line {
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.4;
+}
+.section-title {
+  font-size: 2.6rem;
+  margin-bottom: 18px;
+  line-height: 1.15;
+  font-weight: 700;
+}
+.section-sub {
+  font-size: 1rem;
+  color: var(--slate);
+  max-width: 640px;
+  line-height: 1.8;
+}
+
+/* ===== SERVICES ===== */
+.services {
+  padding: 100px 0;
+  background: var(--ivory);
+  position: relative;
+}
+.services::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(200,148,62,0.2), transparent);
+}
+.service-card {
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  height: 100%;
+  transition: var(--transition);
+  border: 1px solid rgba(200,148,62,0.08);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+  display: flex;
+  flex-direction: column;
+}
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(200,148,62,0.12);
+  border-color: rgba(200,148,62,0.2);
+}
+.service-card-img {
+  height: 200px;
+  overflow: hidden;
+  position: relative;
+}
+.service-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.service-card:hover .service-card-img img {
+  transform: scale(1.05);
+}
+.service-card-img .img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(22,43,60,0.6));
+}
+.service-card-img .card-icon-badge {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  width: 48px;
+  height: 48px;
+  background: var(--gold);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 1.3rem;
+  box-shadow: 0 4px 16px rgba(200,148,62,0.3);
+}
+.service-card-body {
+  padding: 28px 28px 32px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.service-card-body h3 {
+  font-size: 1.25rem;
+  margin-bottom: 10px;
+  color: var(--navy);
+}
+.service-card-body > p {
+  color: var(--slate);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  margin-bottom: 20px;
+}
+.service-card-body ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  flex: 1;
+}
+.service-card-body ul li {
+  padding: 7px 0;
+  font-size: 0.85rem;
+  color: var(--charcoal);
+  border-bottom: 1px solid rgba(0,0,0,0.03);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.service-card-body ul li:last-child { border-bottom: none; }
+.service-card-body ul li::before {
+  content: '◆';
+  color: var(--gold);
+  font-size: 0.5rem;
+  flex-shrink: 0;
+}
+.service-card-link {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+  margin-top: auto;
+}
+.service-card-link:hover { color: var(--gold-dark); gap: 10px; }
+
+/* ===== PROCESS ===== */
+.process {
+  padding: 100px 0;
+  background: linear-gradient(180deg, var(--navy) 0%, #0F1F2E 100%);
+  position: relative;
+  overflow: hidden;
+}
+.process-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.02;
+  background-image:
+    radial-gradient(circle at 25px 25px, var(--gold) 1px, transparent 0);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.process .section-title { color: var(--white); }
+.process .section-sub { color: rgba(255,255,255,0.4); }
+.process-steps {
+  position: relative;
+  margin-top: 20px;
+}
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 44px;
+  left: 60px;
+  right: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), rgba(200,148,62,0.2), var(--gold));
+  opacity: 0.15;
+}
+@media (max-width: 768px) {
+  .process-steps::before { display: none; }
+}
+.step-item {
+  text-align: center;
+  padding: 24px 16px;
+  position: relative;
+  transition: var(--transition);
+}
+.step-item:hover { transform: translateY(-4px); }
+.step-badge {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 16px;
+  background: rgba(200,148,62,0.08);
+  border: 1px solid rgba(200,148,62,0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold);
+  transition: var(--transition);
+  position: relative;
+  z-index: 2;
+}
+.step-item:hover .step-badge {
+  background: rgba(200,148,62,0.15);
+  border-color: var(--gold);
+  box-shadow: 0 0 30px rgba(200,148,62,0.15);
+}
+.step-item h4 {
+  color: var(--gold);
+  font-size: 1rem;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.step-item p {
+  color: rgba(255,255,255,0.45);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 220px;
+  margin: 0 auto;
+}
+.step-icon-below {
+  margin-top: 8px;
+  color: rgba(200,148,62,0.15);
+  font-size: 1.1rem;
+}
+
+/* ===== ABOUT ===== */
+.about {
+  padding: 100px 0;
+  background: var(--white);
+}
+.about-image-wrap {
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  height: 100%;
+  min-height: 400px;
+}
+.about-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.about-image-wrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(200,148,62,0.05), transparent);
+}
+.about-image-wrap .about-image-accent {
+  position: absolute;
+  bottom: -10px;
+  right: -10px;
+  width: 120px;
+  height: 120px;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  opacity: 0.15;
+  pointer-events: none;
+}
+.about-text h2 {
+  font-size: 2.2rem;
+  margin-bottom: 16px;
+}
+.about-text > p {
+  color: var(--slate);
+  line-height: 1.8;
+  font-size: 0.95rem;
+}
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+.value-pill {
+  background: rgba(200,148,62,0.06);
+  border: 1px solid rgba(200,148,62,0.1);
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  transition: var(--transition);
+}
+.value-pill:hover {
+  background: rgba(200,148,62,0.1);
+  border-color: rgba(200,148,62,0.2);
+  transform: translateY(-2px);
+}
+.value-pill i {
+  color: var(--gold);
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+.value-pill h5 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--charcoal);
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+/* ===== CTA ===== */
+.cta-section {
+  background: var(--navy-dark);
+  padding: 80px 0;
+  position: relative;
+  overflow: hidden;
+}
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image:
+    radial-gradient(circle at 80% 50%, rgba(200,148,62,0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+.cta-gold-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.cta-section h2 {
+  color: var(--white);
+  font-size: 2.2rem;
+  margin-bottom: 14px;
+}
+.cta-section p {
+  color: var(--slate);
+  font-size: 1rem;
+  max-width: 540px;
+  margin: 0 auto 32px;
+  line-height: 1.7;
+}
+.cta-grid {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.cta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gold) !important;
+  text-decoration: none;
+  padding: 14px 28px;
+  border: 1px solid rgba(200,148,62,0.15);
+  border-radius: 8px;
+  transition: var(--transition);
+  font-size: 0.88rem;
+  background: rgba(200,148,62,0.03);
+}
+.cta-item i { font-size: 1.1rem; }
+.cta-item:hover {
+  background: var(--gold);
+  color: var(--navy) !important;
+  border-color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(200,148,62,0.2);
+}
+.cta-item.cta-whatsapp {
+  background: rgba(37, 211, 102, 0.08);
+  border-color: rgba(37, 211, 102, 0.2);
+  color: #25D366 !important;
+}
+.cta-item.cta-whatsapp:hover {
+  background: #25D366;
+  color: var(--white) !important;
+  border-color: #25D366;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--navy-dark);
+  border-top: 1px solid rgba(200,148,62,0.06);
+  padding: 56px 0 24px;
+}
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+.footer-tagline {
+  font-size: 0.75rem;
+  color: var(--slate);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.footer a {
+  color: var(--slate);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer a:hover { color: var(--gold); }
+.footer h6 {
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.65rem;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.footer-links { list-style: none; padding: 0; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a {
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-links a i { font-size: 0.8rem; }
+.footer-social {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.footer-social a {
+  width: 38px;
+  height: 38px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--slate);
+  transition: var(--transition);
+  font-size: 0.95rem;
+}
+.footer-social a:hover {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+}
+.footer-bottom {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.15);
+  text-align: center;
+}
+
+/* ===== FLOATING WHATSAPP ===== */
+.float-whatsapp {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  width: 56px;
+  height: 56px;
+  background: #25D366;
+  color: var(--white) !important;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+  transition: var(--transition);
+}
+.float-whatsapp:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+  color: var(--white) !important;
+}
+
+/* ===== BACK TO TOP ===== */
+.back-to-top {
+  position: fixed;
+  bottom: 90px;
+  right: 24px;
+  z-index: 999;
+  width: 44px;
+  height: 44px;
+  background: var(--navy);
+  color: var(--gold) !important;
+  border: 1px solid rgba(200,148,62,0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  transform: translateY(20px);
+}
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.back-to-top:hover {
+  background: var(--gold);
+  color: var(--navy) !important;
+  border-color: var(--gold);
+}
+
+/* ===== LANGUAGE ===== */
+[data-lang] { display: none; }
+[data-lang].active { display: block; }
+.inline-lang { display: none; }
+.inline-lang.active { display: inline; }
+
+/* ===== COOKIE ===== */
+.cookie-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 99999;
+  background: rgba(22,43,60,0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--slate);
+  padding: 14px 24px;
+  font-size: 0.8rem;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(200,148,62,0.06);
+}
+.cookie-bar.show { display: flex; }
+.cookie-bar .btn-cookie {
+  background: var(--gold);
+  color: var(--white);
+  border: none;
+  padding: 7px 22px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  font-family: 'Inter', sans-serif;
+}
+.cookie-bar .btn-cookie:hover { background: var(--gold-light); color: var(--navy); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 991px) {
+  .hero h1 { font-size: 2.4rem; }
+  .hero-stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .section-title { font-size: 1.8rem; }
+  .about-image-wrap { min-height: 300px; }
+  .about-values { grid-template-columns: repeat(3, 1fr); }
+  .navbar-brand { font-size: 1.1rem; }
+  .navbar-brand .logo-img { height: 56px; }
+  .nav-link::after { display: none; }
+}
+@media (max-width: 767px) {
+  .hero { min-height: auto; }
+  .hero h1 { font-size: 1.9rem; }
+  .hero-content { padding: 100px 0 60px; }
+  .hero-stats-grid { grid-template-columns: 1fr 1fr; margin-top: 40px; }
+  .hero-stat-card { padding: 20px 16px; }
+  .stat-value { font-size: 0.85rem; }
+  .services, .process, .about, .cta-section { padding: 60px 0; }
+  .service-card-img { height: 160px; }
+  .service-card-body { padding: 20px 20px 24px; }
+  .section-title { font-size: 1.6rem; }
+  .about-values { grid-template-columns: 1fr; }
+  .cta-section h2 { font-size: 1.6rem; }
+}
+@media (max-width: 576px) {
+  .hero h1 { font-size: 1.6rem; }
+  .hero-cta-group { flex-direction: column; }
+  .btn-gold, .btn-outline-gold { justify-content: center; }
+  .stat-label { font-size: 0.55rem; }
+  .stat-value { font-size: 0.8rem; }
+  .top-bar .contact-item span { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- COOKIE -->
+<div class="cookie-bar" id="cookieBar">
+  <span data-lang="es">Utilizamos cookies para mejorar su experiencia en el sitio.</span>
+  <span data-lang="en">We use cookies to enhance your browsing experience.</span>
+  <button class="btn-cookie" onclick="acceptCookies()">OK</button>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/573001234567" class="float-whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<!-- BACK TO TOP -->
+<a href="#" class="back-to-top" id="backToTop" aria-label="Back to top">
+  <i class="bi bi-chevron-up"></i>
+</a>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center flex-wrap" style="gap:4px;">
+      <a href="tel:+573001234567"><i class="bi bi-telephone"></i> <span>+57 300 123 4567</span></a>
+      <span class="divider"></span>
+      <a href="mailto:contacto@jempglobal.com"><i class="bi bi-envelope"></i> <span>contacto@jempglobal.com</span></a>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button class="lang-btn active" onclick="switchLang('es')" id="langEs">ES</button>
+      <button class="lang-btn" onclick="switchLang('en')" id="langEn">EN</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img src="img/logonavbar-transparente.png" alt="JEMP GLOBAL" class="logo-img" onerror="this.style.display='none'">
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="#hero">
+          <span data-lang="es" class="inline-lang active">Inicio</span><span data-lang="en" class="inline-lang">Home</span>
+        </a></li>
+        <li class="nav-item"><a class="nav-link" href="#services">
+          <span data-lang="es" class="inline-lang active">Servicios</span><span data-lang="en" class="inline-lang">Services</span>
+        </a></li>
+        <li class="nav-item"><a class="nav-link" href="#process">
+          <span data-lang="es" class="inline-lang active">Metodología</span><span data-lang="en" class="inline-lang">Methodology</span>
+        </a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">
+          <span data-lang="es" class="inline-lang active">Nosotros</span><span data-lang="en" class="inline-lang">About</span>
+        </a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">
+          <span data-lang="es" class="inline-lang active">Contacto</span><span data-lang="en" class="inline-lang">Contact</span>
+        </a></li>
+        <li class="nav-item ms-lg-2"><a class="nav-link nav-cta" href="#contact">
+          <i class="bi bi-whatsapp"></i>
+          <span data-lang="es" class="inline-lang active">Hablar con un asesor</span><span data-lang="en" class="inline-lang">Talk to an advisor</span>
+        </a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <img src="img/hero-bg.jpg" alt="JEMP GLOBAL">
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-gold-accent"></div>
+
+  <div class="hero-content container">
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="hero-tag animate fadeInUp">
+          <span class="dot"></span>
+          Private Financial & Real Estate Advisory
+        </div>
+        <h1 class="animate fadeInUp delay-1">
+          <span data-lang="es" class="inline-lang active">
+            Gestión de Activos y Patrimonio<br>
+            <span class="highlight">con Visión Estratégica</span>
+          </span>
+          <span data-lang="en" class="inline-lang">
+            Asset & Wealth Management<br>
+            <span class="highlight">with Strategic Vision</span>
+          </span>
+        </h1>
+        <p class="hero-lead animate fadeInUp delay-2">
+          <span data-lang="es" class="inline-lang active">
+            En JEMP GLOBAL acompañamos a empresarios, inversionistas y familias en la administración de activos inmobiliarios y la gestión patrimonial, con estrategias integradas para preservar y hacer crecer su capital.
+          </span>
+          <span data-lang="en" class="inline-lang">
+            At JEMP GLOBAL, we guide entrepreneurs, investors and families in real estate asset management and wealth management, with integrated strategies to preserve and grow their capital.
+          </span>
+        </p>
+        <div class="hero-cta-group animate fadeInUp delay-3">
+          <a href="#contact" class="btn-gold">
+            <i class="bi bi-whatsapp"></i>
+            <span data-lang="es" class="inline-lang active">Solicitar asesoría</span><span data-lang="en" class="inline-lang">Request advice</span>
+          </a>
+          <a href="#services" class="btn-outline-gold">
+            <span data-lang="es" class="inline-lang active">Conocer más</span><span data-lang="en" class="inline-lang">Learn more</span>
+            <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-stats-grid animate fadeInUp delay-4">
+      <div class="hero-stat-card">
+        <div class="stat-divider"></div>
+        <div class="stat-icon"><i class="bi bi-bullseye"></i></div>
+        <div class="stat-label">
+          <span data-lang="es" class="inline-lang active">Objetivo</span><span data-lang="en" class="inline-lang">Objective</span>
+        </div>
+        <div class="stat-value">
+          <span data-lang="es" class="inline-lang active">Preservar y hacer crecer el capital</span><span data-lang="en" class="inline-lang">Preserve & grow capital</span>
+        </div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-divider"></div>
+        <div class="stat-icon"><i class="bi bi-compass"></i></div>
+        <div class="stat-label">
+          <span data-lang="es" class="inline-lang active">Enfoque</span><span data-lang="en" class="inline-lang">Focus</span>
+        </div>
+        <div class="stat-value">
+          <span data-lang="es" class="inline-lang active">Inmobiliario, financiero y patrimonial</span><span data-lang="en" class="inline-lang">Real estate, financial & wealth</span>
+        </div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-divider"></div>
+        <div class="stat-icon"><i class="bi bi-people"></i></div>
+        <div class="stat-label">
+          <span data-lang="es" class="inline-lang active">Cliente</span><span data-lang="en" class="inline-lang">Client</span>
+        </div>
+        <div class="stat-value">
+          <span data-lang="es" class="inline-lang active">Empresarios, familias, inversionistas</span><span data-lang="en" class="inline-lang">Entrepreneurs, families, investors</span>
+        </div>
+      </div>
+      <div class="hero-stat-card">
+        <div class="stat-icon"><i class="bi bi-graph-up-arrow"></i></div>
+        <div class="stat-label">
+          <span data-lang="es" class="inline-lang active">Resultado</span><span data-lang="en" class="inline-lang">Outcome</span>
+        </div>
+        <div class="stat-value">
+          <span data-lang="es" class="inline-lang active">Claridad, control y protección</span><span data-lang="en" class="inline-lang">Clarity, control & protection</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-label justify-content-center">
+        <span class="line"></span>
+        <span data-lang="es" class="inline-lang active">Líneas de negocio</span><span data-lang="en" class="inline-lang">Business lines</span>
+        <span class="line"></span>
+      </div>
+      <h2 class="section-title">
+        <span data-lang="es" class="inline-lang active">Soluciones integrales para su patrimonio</span>
+        <span data-lang="en" class="inline-lang">Comprehensive solutions for your wealth</span>
+      </h2>
+      <p class="section-sub mx-auto">
+        <span data-lang="es" class="inline-lang active">Integramos la administración de activos inmobiliarios, la gestión patrimonial y los servicios de inversión en una sola estrategia.</span>
+        <span data-lang="en" class="inline-lang">We integrate real estate asset management, wealth management and investment services into a single strategy.</span>
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4 animate fadeInUp">
+        <div class="service-card">
+          <div class="service-card-img">
+            <img src="img/asset-management.jpg" alt="Asset Management" loading="lazy">
+            <div class="img-overlay"></div>
+            <div class="card-icon-badge"><i class="bi bi-building"></i></div>
+          </div>
+          <div class="service-card-body">
+            <h3>
+              <span data-lang="es" class="inline-lang active">Administración de Activos Inmobiliarios</span>
+              <span data-lang="en" class="inline-lang">Real Estate Asset Management</span>
+            </h3>
+            <p>
+              <span data-lang="es" class="inline-lang active">Gestionamos y asesoramos la compra, venta, arrendamiento y administración de terrenos, edificios, lotes y activos inmobiliarios, maximizando su rendimiento y valor patrimonial.</span>
+              <span data-lang="en" class="inline-lang">We manage and advise on the purchase, sale, leasing and administration of land, buildings, lots and real estate assets, maximizing their performance and value.</span>
+            </p>
+            <ul>
+              <li><span data-lang="es" class="inline-lang active">Terrenos, edificios y lotes</span><span data-lang="en" class="inline-lang">Land, buildings and lots</span></li>
+              <li><span data-lang="es" class="inline-lang active">Valuación y análisis de rendimiento</span><span data-lang="en" class="inline-lang">Valuation and performance analysis</span></li>
+              <li><span data-lang="es" class="inline-lang active">Asesoría en compra, venta y arrendamiento</span><span data-lang="en" class="inline-lang">Buy, sell and lease advisory</span></li>
+              <li><span data-lang="es" class="inline-lang active">Gestión de cartera inmobiliaria</span><span data-lang="en" class="inline-lang">Real estate portfolio management</span></li>
+              <li><span data-lang="es" class="inline-lang active">Due diligence y estructuración de activos</span><span data-lang="en" class="inline-lang">Due diligence and asset structuring</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 animate fadeInUp delay-1">
+        <div class="service-card">
+          <div class="service-card-img">
+            <img src="img/wealth-management.jpg" alt="Wealth Management" loading="lazy">
+            <div class="img-overlay"></div>
+            <div class="card-icon-badge"><i class="bi bi-graph-up-arrow"></i></div>
+          </div>
+          <div class="service-card-body">
+            <h3>
+              <span data-lang="es" class="inline-lang active">Gestión Patrimonial</span>
+              <span data-lang="en" class="inline-lang">Wealth Management</span>
+            </h3>
+            <p>
+              <span data-lang="es" class="inline-lang active">Asesoramos a personas y familias en la administración de su capital, diseñando estrategias de inversión personalizadas y brindando acceso a mercados de capitales para hacer crecer su patrimonio.</span>
+              <span data-lang="en" class="inline-lang">We advise individuals and families on capital management, designing personalized investment strategies and providing access to capital markets to grow their wealth.</span>
+            </p>
+            <ul>
+              <li><span data-lang="es" class="inline-lang active">Asesoría de capitales y planificación financiera</span><span data-lang="en" class="inline-lang">Capital advisory and financial planning</span></li>
+              <li><span data-lang="es" class="inline-lang active">Estrategias de inversión personalizadas</span><span data-lang="en" class="inline-lang">Personalized investment strategies</span></li>
+              <li><span data-lang="es" class="inline-lang active">Acceso a mercados de capitales (acciones, bonos, fondos)</span><span data-lang="en" class="inline-lang">Capital markets access (stocks, bonds, funds)</span></li>
+              <li><span data-lang="es" class="inline-lang active">Diversificación y gestión de riesgo</span><span data-lang="en" class="inline-lang">Diversification and risk management</span></li>
+              <li><span data-lang="es" class="inline-lang active">Protección y crecimiento patrimonial a largo plazo</span><span data-lang="en" class="inline-lang">Long-term wealth protection and growth</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 animate fadeInUp delay-2">
+        <div class="service-card">
+          <div class="service-card-img">
+            <img src="img/invest-services.jpg" alt="Investment Services" loading="lazy">
+            <div class="img-overlay"></div>
+            <div class="card-icon-badge"><i class="bi bi-arrow-up-right"></i></div>
+          </div>
+          <div class="service-card-body">
+            <h3>
+              <span data-lang="es" class="inline-lang active">Servicios de Inversiones</span>
+              <span data-lang="en" class="inline-lang">Investment Services</span>
+            </h3>
+            <p>
+              <span data-lang="es" class="inline-lang active">Diseñamos estrategias de inversión alineadas a sus objetivos, horizonte de tiempo, perfil de riesgo y necesidad de liquidez.</span>
+              <span data-lang="en" class="inline-lang">We design investment strategies aligned with your goals, time horizon, risk profile and liquidity needs.</span>
+            </p>
+            <ul>
+              <li><span data-lang="es" class="inline-lang active">Perfilamiento del inversionista.</span><span data-lang="en" class="inline-lang">Investor profiling.</span></li>
+              <li><span data-lang="es" class="inline-lang active">Asignación estratégica de activos.</span><span data-lang="en" class="inline-lang">Strategic asset allocation.</span></li>
+              <li><span data-lang="es" class="inline-lang active">Evaluación de riesgo y diversificación.</span><span data-lang="en" class="inline-lang">Risk assessment and diversification.</span></li>
+              <li><span data-lang="es" class="inline-lang active">Análisis de portafolio y oportunidades.</span><span data-lang="en" class="inline-lang">Portfolio analysis and opportunities.</span></li>
+              <li><span data-lang="es" class="inline-lang active">Roadmap de inversión a largo plazo.</span><span data-lang="en" class="inline-lang">Long-term investment roadmap.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="invest-services" id="invest-services">
+  <div class="container">
+    <div class="text-center mb-5">
+      <div class="section-label justify-content-center">
+        <span class="line"></span>
+        <span data-lang="es" class="inline-lang active">Servicios de inversión</span><span data-lang="en" class="inline-lang">Investment services</span>
+        <span class="line"></span>
+      </div>
+      <h2 class="section-title">
+        <span data-lang="es" class="inline-lang active">Estrategias de inversión con visión patrimonial</span>
+        <span data-lang="en" class="inline-lang">Investment strategies with wealth vision</span>
+      </h2>
+      <p class="section-sub mx-auto">
+        <span data-lang="es" class="inline-lang active">Diseñamos estrategias de inversión alineadas a sus objetivos, horizonte de tiempo, perfil de riesgo y necesidad de liquidez.</span>
+        <span data-lang="en" class="inline-lang">We design investment strategies aligned with your goals, time horizon, risk profile and liquidity needs.</span>
+      </p>
+    </div>
+    <div class="row justify-content-center">
+      <div class="col-lg-8 animate fadeInUp">
+        <div class="invest-detail-card">
+          <div class="icon-row">
+            <div class="icon-box"><i class="bi bi-arrow-up-right"></i></div>
+            <h3>
+              <span data-lang="es" class="inline-lang active">Servicios de inversiones</span>
+              <span data-lang="en" class="inline-lang">Investment services</span>
+            </h3>
+          </div>
+          <p>
+            <span data-lang="es" class="inline-lang active">Diseñamos estrategias de inversión alineadas a tus objetivos, horizonte de tiempo, perfil de riesgo y necesidad de liquidez.</span>
+            <span data-lang="en" class="inline-lang">We design investment strategies aligned with your goals, time horizon, risk profile and liquidity needs.</span>
+          </p>
+          <ul>
+            <li><span data-lang="es" class="inline-lang active">Perfilamiento del inversionista.</span><span data-lang="en" class="inline-lang">Investor profiling.</span></li>
+            <li><span data-lang="es" class="inline-lang active">Asignación estratégica de activos.</span><span data-lang="en" class="inline-lang">Strategic asset allocation.</span></li>
+            <li><span data-lang="es" class="inline-lang active">Evaluación de riesgo y diversificación.</span><span data-lang="en" class="inline-lang">Risk assessment and diversification.</span></li>
+            <li><span data-lang="es" class="inline-lang active">Análisis de portafolio y oportunidades.</span><span data-lang="en" class="inline-lang">Portfolio analysis and opportunities.</span></li>
+            <li><span data-lang="es" class="inline-lang active">Roadmap de inversión a largo plazo.</span><span data-lang="en" class="inline-lang">Long-term investment roadmap.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-pattern"></div>
+  <div class="container position-relative">
+    <div class="text-center mb-5">
+      <div class="section-label justify-content-center">
+        <span class="line"></span>
+        <span data-lang="es" class="inline-lang active">Metodología</span><span data-lang="en" class="inline-lang">Methodology</span>
+        <span class="line"></span>
+      </div>
+      <h2 class="section-title">
+        <span data-lang="es" class="inline-lang active">De la estrategia a la ejecución</span>
+        <span data-lang="en" class="inline-lang">From strategy to execution</span>
+      </h2>
+      <p class="section-sub mx-auto">
+        <span data-lang="es" class="inline-lang active">Convertimos sus objetivos patrimoniales en resultados concretos con una metodología clara y probada.</span>
+        <span data-lang="en" class="inline-lang">We turn your wealth objectives into concrete results with a clear and proven methodology.</span>
+      </p>
+    </div>
+
+    <div class="process-steps">
+      <div class="row">
+        <div class="col-lg-3 col-md-6 animate fadeInUp">
+          <div class="step-item">
+            <div class="step-badge">01</div>
+            <h4>
+              <span data-lang="es" class="inline-lang active">Diagnóstico</span><span data-lang="en" class="inline-lang">Diagnosis</span>
+            </h4>
+            <p>
+              <span data-lang="es" class="inline-lang active">Analizamos su situación actual: activos, pasivos, ingresos, inversiones y objetivos patrimoniales.</span>
+              <span data-lang="en" class="inline-lang">We analyze your current situation: assets, liabilities, income, investments and wealth goals.</span>
+            </p>
+            <div class="step-icon-below"><i class="bi bi-arrow-right d-md-none d-lg-block"></i></div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 animate fadeInUp delay-1">
+          <div class="step-item">
+            <div class="step-badge">02</div>
+            <h4>
+              <span data-lang="es" class="inline-lang active">Estrategia</span><span data-lang="en" class="inline-lang">Strategy</span>
+            </h4>
+            <p>
+              <span data-lang="es" class="inline-lang active">Diseñamos un plan personalizado de inversión y gestión de activos alineado a sus metas.</span>
+              <span data-lang="en" class="inline-lang">We design a personalized investment and asset management plan aligned with your goals.</span>
+            </p>
+            <div class="step-icon-below"><i class="bi bi-arrow-right d-md-none d-lg-block"></i></div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 animate fadeInUp delay-2">
+          <div class="step-item">
+            <div class="step-badge">03</div>
+            <h4>
+              <span data-lang="es" class="inline-lang active">Ejecución</span><span data-lang="en" class="inline-lang">Execution</span>
+            </h4>
+            <p>
+              <span data-lang="es" class="inline-lang active">Implementamos las estrategias definidas con acompañamiento permanente en cada paso.</span>
+              <span data-lang="en" class="inline-lang">We implement the defined strategies with permanent support at every step.</span>
+            </p>
+            <div class="step-icon-below"><i class="bi bi-arrow-right d-md-none d-lg-block"></i></div>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6 animate fadeInUp delay-3">
+          <div class="step-item">
+            <div class="step-badge">04</div>
+            <h4>
+              <span data-lang="es" class="inline-lang active">Seguimiento</span><span data-lang="en" class="inline-lang">Monitoring</span>
+            </h4>
+            <p>
+              <span data-lang="es" class="inline-lang active">Monitoreamos el rendimiento y ajustamos las estrategias según la evolución del mercado y sus necesidades.</span>
+              <span data-lang="en" class="inline-lang">We monitor performance and adjust strategies based on market evolution and your needs.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-5 animate fadeInLeft">
+        <div class="about-image-wrap">
+          <img src="img/about-team.jpg" alt="JEMP GLOBAL Team" loading="lazy">
+          <div class="about-image-accent"></div>
+        </div>
+      </div>
+      <div class="col-lg-6 offset-lg-1 animate fadeInRight">
+        <div class="about-text">
+          <div class="section-label">
+            <span class="line"></span>
+            <span data-lang="es" class="inline-lang active">Nosotros</span><span data-lang="en" class="inline-lang">About us</span>
+          </div>
+          <h2>
+            <span data-lang="es" class="inline-lang active">Compromiso con su patrimonio</span>
+            <span data-lang="en" class="inline-lang">Commitment to your wealth</span>
+          </h2>
+          <p>
+            <span data-lang="es" class="inline-lang active">En JEMP GLOBAL combinamos experiencia en el sector inmobiliario y financiero para ofrecer un servicio integral de gestión patrimonial y de activos. Nuestro equipo trabaja con integridad, excelencia y cercanía para superar las expectativas de cada cliente.</span>
+            <span data-lang="en" class="inline-lang">At JEMP GLOBAL we combine experience in the real estate and financial sectors to offer comprehensive asset and wealth management services. Our team works with integrity, excellence and closeness to exceed each client's expectations.</span>
+          </p>
+
+          <div class="about-values">
+            <div class="value-pill">
+              <i class="bi bi-eye"></i>
+              <h5>
+                <span data-lang="es" class="inline-lang active">Visión</span><span data-lang="en" class="inline-lang">Vision</span>
+              </h5>
+              <p style="font-size:0.75rem;color:var(--slate);margin:4px 0 0;line-height:1.4;">
+                <span data-lang="es" class="inline-lang active">Ser el socio de confianza en gestión patrimonial</span>
+                <span data-lang="en" class="inline-lang">Be the trusted partner in wealth management</span>
+              </p>
+            </div>
+            <div class="value-pill">
+              <i class="bi bi-bullseye"></i>
+              <h5>
+                <span data-lang="es" class="inline-lang active">Misión</span><span data-lang="en" class="inline-lang">Mission</span>
+              </h5>
+              <p style="font-size:0.75rem;color:var(--slate);margin:4px 0 0;line-height:1.4;">
+                <span data-lang="es" class="inline-lang active">Soluciones integrales con enfoque estratégico y ético</span>
+                <span data-lang="en" class="inline-lang">Integrated solutions with strategic and ethical focus</span>
+              </p>
+            </div>
+            <div class="value-pill">
+              <i class="bi bi-heart"></i>
+              <h5>
+                <span data-lang="es" class="inline-lang active">Valores</span><span data-lang="en" class="inline-lang">Values</span>
+              </h5>
+              <p style="font-size:0.75rem;color:var(--slate);margin:4px 0 0;line-height:1.4;">
+                <span data-lang="es" class="inline-lang active">Integridad, excelencia y cercanía</span>
+                <span data-lang="en" class="inline-lang">Integrity, excellence and closeness</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="cta-gold-top"></div>
+  <div class="container text-center">
+    <h2 class="animate fadeInUp">
+      <span data-lang="es" class="inline-lang active">Hablemos de su patrimonio</span>
+      <span data-lang="en" class="inline-lang">Let's talk about your wealth</span>
+    </h2>
+    <p class="animate fadeInUp delay-1">
+      <span data-lang="es" class="inline-lang active">Descubra cómo podemos ayudarle a administrar sus activos y hacer crecer su capital con estrategias personalizadas.</span>
+      <span data-lang="en" class="inline-lang">Discover how we can help you manage your assets and grow your capital with personalized strategies.</span>
+    </p>
+    <div class="cta-grid animate fadeInUp delay-2">
+      <a href="https://wa.me/573001234567" class="cta-item cta-whatsapp" target="_blank" rel="noopener">
+        <i class="bi bi-whatsapp"></i> WhatsApp
+      </a>
+      <a href="tel:+573001234567" class="cta-item">
+        <i class="bi bi-telephone"></i> +57 300 123 4567
+      </a>
+      <a href="mailto:contacto@jempglobal.com" class="cta-item">
+        <i class="bi bi-envelope"></i> contacto@jempglobal.com
+      </a>
+      <a href="#" class="cta-item" target="_blank" rel="noopener">
+        <i class="bi bi-linkedin"></i> LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">JEMP GLOBAL</div>
+        <p class="footer-tagline">Asset & Wealth Management</p>
+        <p style="font-size:0.82rem;color:var(--slate);line-height:1.7;max-width:300px;">
+          <span data-lang="es" class="inline-lang active">Administración de activos inmobiliarios y gestión patrimonial con visión estratégica.</span>
+          <span data-lang="en" class="inline-lang">Real estate asset management and wealth management with strategic vision.</span>
+        </p>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/jempglobal" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4">
+        <h6>
+          <span data-lang="es" class="inline-lang active">Enlaces</span><span data-lang="en" class="inline-lang">Links</span>
+        </h6>
+        <ul class="footer-links">
+          <li><a href="#hero"><span data-lang="es" class="inline-lang active">Inicio</span><span data-lang="en" class="inline-lang">Home</span></a></li>
+          <li><a href="#services"><span data-lang="es" class="inline-lang active">Servicios</span><span data-lang="en" class="inline-lang">Services</span></a></li>
+          <li><a href="#process"><span data-lang="es" class="inline-lang active">Metodología</span><span data-lang="en" class="inline-lang">Methodology</span></a></li>
+          <li><a href="#about"><span data-lang="es" class="inline-lang active">Nosotros</span><span data-lang="en" class="inline-lang">About</span></a></li>
+          <li><a href="#contact"><span data-lang="es" class="inline-lang active">Contacto</span><span data-lang="en" class="inline-lang">Contact</span></a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-4">
+        <h6>
+          <span data-lang="es" class="inline-lang active">Contacto</span><span data-lang="en" class="inline-lang">Contact</span>
+        </h6>
+        <ul class="footer-links">
+          <li><a href="tel:+573001234567"><i class="bi bi-telephone"></i> +57 300 123 4567</a></li>
+          <li><a href="mailto:contacto@jempglobal.com"><i class="bi bi-envelope"></i> contacto@jempglobal.com</a></li>
+          <li><a href="#" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-4">
+        <h6>
+          <span data-lang="es" class="inline-lang active">Idioma</span><span data-lang="en" class="inline-lang">Language</span>
+        </h6>
+        <div class="d-flex gap-2">
+          <button class="lang-btn active" onclick="switchLang('es')" style="font-size:0.8rem;padding:4px 16px;">ES</button>
+          <button class="lang-btn" onclick="switchLang('en')" style="font-size:0.8rem;padding:4px 16px;">EN</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 JEMP GLOBAL. Todos los derechos reservados. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ===== LANGUAGE ===== */
+let currentLang = 'es';
+
+function switchLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('lang' + lang.charAt(0).toUpperCase() + lang.slice(1));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+  });
+  document.querySelectorAll('.inline-lang').forEach(el => {
+    el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+  });
+  document.documentElement.lang = lang === 'es' ? 'es' : 'en';
+  localStorage.setItem('jemp-lang', lang);
+}
+
+(function restoreLang() {
+  const saved = localStorage.getItem('jemp-lang');
+  if (saved === 'es' || saved === 'en') switchLang(saved);
+})();
+
+/* ===== COOKIE CONSENT ===== */
+function acceptCookies() {
+  localStorage.setItem('jemp-cookies', '1');
+  document.getElementById('cookieBar').classList.remove('show');
+}
+setTimeout(() => {
+  if (!localStorage.getItem('jemp-cookies')) {
+    document.getElementById('cookieBar').classList.add('show');
+  }
+}, 1500);
+
+/* ===== BACK TO TOP ===== */
+const backBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 400) {
+    backBtn.classList.add('visible');
+  } else {
+    backBtn.classList.remove('visible');
+  }
+});
+
+/* ===== SCROLL ANIMATIONS (Intersection Observer) ===== */
+const animateEls = document.querySelectorAll('.animate');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const animClass = Array.from(el.classList).find(c => c.startsWith('fade') || c === 'scaleIn');
+        if (animClass) {
+          el.style.animationName = 'none';
+          void el.offsetHeight;
+          el.style.animationName = '';
+          el.classList.add(animClass);
+        }
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  animateEls.forEach(el => observer.observe(el));
+} else {
+  animateEls.forEach(el => {
+    el.classList.add('fadeInUp');
+  });
+}
+
+/* ===== NAVBAR LINK ACTIVE STATE ===== */
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    const navbar = document.getElementById('navbarNav');
+    const bsCollapse = bootstrap.Collapse.getInstance(navbar);
+    if (bsCollapse) bsCollapse.hide();
+  });
+});
+</script>
+</body>
+</html>

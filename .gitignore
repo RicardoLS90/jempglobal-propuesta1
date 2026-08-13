@@ -1,0 +1,16 @@
+# Sistemas operativos
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Logs / temporales
+*.log
+*.tmp
+
+# Misc
+node_modules/
