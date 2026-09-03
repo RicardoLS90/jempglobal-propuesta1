@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JEMP GLOBAL — Asset & Wealth Management</title>
+<title>JEMP GLOBAL — Gestión Patrimonial, Activos y Negocios</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
@@ -253,22 +253,25 @@ h1, h2, h3, h4, .font-serif {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 3px;
+  font-size: 0.85rem;
+  text-transform: none;
+  letter-spacing: 0.5px;
   color: var(--gold);
-  border: 1px solid rgba(200,148,62,0.2);
-  padding: 6px 18px;
+  border: 1px solid rgba(200,148,62,0.25);
+  padding: 8px 20px;
   border-radius: 20px;
   margin-bottom: 28px;
   background: rgba(200,148,62,0.06);
+  font-weight: 500;
+  max-width: 100%;
 }
 .hero-tag .dot {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   background: var(--gold);
   border-radius: 50%;
   animation: pulse-glow 2s ease infinite;
+  flex-shrink: 0;
 }
 .hero h1 {
   font-size: 3.6rem;
@@ -285,8 +288,8 @@ h1, h2, h3, h4, .font-serif {
 }
 .hero-lead {
   font-size: 1.05rem;
-  color: rgba(255,255,255,0.55);
-  max-width: 580px;
+  color: rgba(255,255,255,0.65);
+  max-width: 680px;
   line-height: 1.8;
   margin-bottom: 0;
 }
@@ -366,6 +369,11 @@ h1, h2, h3, h4, .font-serif {
   text-align: center;
   transition: var(--transition);
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
 }
 .hero-stat-card:hover {
   background: rgba(22,43,60,0.9);
@@ -374,7 +382,7 @@ h1, h2, h3, h4, .font-serif {
   color: var(--gold-light);
 }
 .stat-icon {
-  font-size: 1.3rem;
+  font-size: 1.5rem;
   color: var(--gold);
   margin-bottom: 10px;
   transition: var(--transition);
@@ -383,16 +391,16 @@ h1, h2, h3, h4, .font-serif {
   font-size: 0.6rem;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: var(--slate);
-  margin-bottom: 6px;
+  color: var(--gold);
+  margin-bottom: 8px;
   font-weight: 600;
 }
 .stat-value {
-  font-family: 'Playfair Display', serif;
-  font-size: 0.95rem;
-  color: var(--gold);
-  font-weight: 600;
-  line-height: 1.4;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.75);
+  font-weight: 400;
+  line-height: 1.45;
 }
 .stat-divider {
   position: absolute;
@@ -478,6 +486,11 @@ section { position: relative; }
   object-fit: cover;
   transition: transform 0.6s ease;
 }
+.service-card-img img.img-banner {
+  object-fit: contain;
+  object-position: center;
+  padding: 16px 20px;
+}
 .service-card:hover .service-card-img img {
   transform: scale(1.05);
 }
@@ -508,7 +521,7 @@ section { position: relative; }
   flex-direction: column;
 }
 .service-card-body h3 {
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   margin-bottom: 10px;
   color: var(--navy);
 }
@@ -521,7 +534,7 @@ section { position: relative; }
 .service-card-body ul {
   list-style: none;
   padding: 0;
-  margin: 0 0 20px;
+  margin: 0;
   flex: 1;
 }
 .service-card-body ul li {
@@ -540,20 +553,16 @@ section { position: relative; }
   font-size: 0.5rem;
   flex-shrink: 0;
 }
-.service-card-link {
-  color: var(--gold);
-  text-decoration: none;
-  font-size: 0.8rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: var(--transition);
-  margin-top: auto;
+
+/* Test Button */
+.test-btn-wrapper {
+  text-align: center;
+  margin-top: 60px;
 }
-.service-card-link:hover { color: var(--gold-dark); gap: 10px; }
+.test-btn-wrapper .btn-gold {
+  font-size: 0.9rem;
+  padding: 16px 40px;
+}
 
 /* ===== PROCESS ===== */
 .process {
@@ -572,7 +581,7 @@ section { position: relative; }
   pointer-events: none;
 }
 .process .section-title { color: var(--white); }
-.process .section-sub { color: rgba(255,255,255,0.4); }
+.process .section-sub { color: rgba(255,255,255,0.5); }
 .process-steps {
   position: relative;
   margin-top: 20px;
@@ -627,17 +636,12 @@ section { position: relative; }
   font-weight: 600;
 }
 .step-item p {
-  color: rgba(255,255,255,0.45);
-  font-size: 0.82rem;
-  line-height: 1.6;
+  color: rgba(255,255,255,0.55);
+  font-size: 0.85rem;
+  line-height: 1.7;
   margin: 0;
-  max-width: 220px;
+  max-width: 260px;
   margin: 0 auto;
-}
-.step-icon-below {
-  margin-top: 8px;
-  color: rgba(200,148,62,0.15);
-  font-size: 1.1rem;
 }
 
 /* ===== ABOUT ===== */
@@ -650,7 +654,7 @@ section { position: relative; }
   overflow: hidden;
   position: relative;
   height: 100%;
-  min-height: 400px;
+  min-height: 450px;
 }
 .about-image-wrap img {
   width: 100%;
@@ -682,39 +686,124 @@ section { position: relative; }
   color: var(--slate);
   line-height: 1.8;
   font-size: 0.95rem;
+  margin-bottom: 24px;
+}
+.about-text > p:last-child { margin-bottom: 0; }
+
+/* About - Fila 2: Vision/Mission full width */
+.about-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+.pillar-card {
+  background: rgba(200,148,62,0.04);
+  border: 1px solid rgba(200,148,62,0.08);
+  border-radius: 12px;
+  padding: 36px;
+  transition: var(--transition);
+}
+.pillar-card:hover {
+  background: rgba(200,148,62,0.08);
+  border-color: rgba(200,148,62,0.15);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(200,148,62,0.08);
+}
+.pillar-icon {
+  width: 42px;
+  height: 42px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+.pillar-card h4 {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.pillar-card p {
+  font-size: 0.92rem;
+  color: var(--slate);
+  line-height: 1.7;
+  margin: 0;
+  text-align: left;
+}
+
+/* About - Fila 3: Values box + grid, 1 row of 6 */
+.values-box {
+  border: 1px solid rgba(200,148,62,0.15);
+  background: rgba(200,148,62,0.03);
+  border-radius: 14px;
+  padding: 32px;
+  margin-top: 20px;
+}
+.values-box-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+.values-box-title i {
+  color: var(--gold);
+  font-size: 1rem;
 }
 .about-values {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 16px;
-  margin-top: 28px;
+  margin-top: 0;
 }
-.value-pill {
-  background: rgba(200,148,62,0.06);
-  border: 1px solid rgba(200,148,62,0.1);
-  border-radius: 8px;
-  padding: 16px;
+.value-card {
+  background: rgba(200,148,62,0.04);
+  border: 1px solid rgba(200,148,62,0.08);
+  border-radius: 10px;
+  padding: 16px 12px;
   text-align: center;
   transition: var(--transition);
 }
-.value-pill:hover {
-  background: rgba(200,148,62,0.1);
-  border-color: rgba(200,148,62,0.2);
-  transform: translateY(-2px);
+.value-card:hover {
+  background: rgba(200,148,62,0.08);
+  border-color: rgba(200,148,62,0.15);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(200,148,62,0.08);
 }
-.value-pill i {
-  color: var(--gold);
-  font-size: 1.1rem;
+.value-icon {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 10px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 0.95rem;
+}
+.value-card h5 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy);
   margin-bottom: 6px;
 }
-.value-pill h5 {
+.value-card p {
   font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: var(--charcoal);
+  color: var(--slate);
+  line-height: 1.5;
   margin: 0;
-  font-family: 'Inter', sans-serif;
-  font-weight: 600;
 }
 
 /* ===== CTA ===== */
@@ -749,9 +838,9 @@ section { position: relative; }
   margin-bottom: 14px;
 }
 .cta-section p {
-  color: var(--slate);
+  color: rgba(255,255,255,0.6);
   font-size: 1rem;
-  max-width: 540px;
+  max-width: 600px;
   margin: 0 auto 32px;
   line-height: 1.7;
 }
@@ -862,8 +951,17 @@ section { position: relative; }
   padding-top: 20px;
   border-top: 1px solid rgba(255,255,255,0.04);
   font-size: 0.75rem;
-  color: rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.25);
   text-align: center;
+}
+.footer-disclaimer {
+  margin-top: 16px;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.2);
+  line-height: 1.6;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* ===== FLOATING WHATSAPP ===== */
@@ -971,6 +1069,7 @@ section { position: relative; }
   .hero-stats-grid { grid-template-columns: repeat(2, 1fr); }
   .section-title { font-size: 1.8rem; }
   .about-image-wrap { min-height: 300px; }
+  .about-pillars { grid-template-columns: repeat(2, 1fr); }
   .about-values { grid-template-columns: repeat(3, 1fr); }
   .navbar-brand { font-size: 1.1rem; }
   .navbar-brand .logo-img { height: 56px; }
@@ -982,12 +1081,14 @@ section { position: relative; }
   .hero-content { padding: 100px 0 60px; }
   .hero-stats-grid { grid-template-columns: 1fr 1fr; margin-top: 40px; }
   .hero-stat-card { padding: 20px 16px; }
-  .stat-value { font-size: 0.85rem; }
+  .stat-value { font-size: 0.82rem; }
   .services, .process, .about, .cta-section { padding: 60px 0; }
   .service-card-img { height: 160px; }
   .service-card-body { padding: 20px 20px 24px; }
   .section-title { font-size: 1.6rem; }
-  .about-values { grid-template-columns: 1fr; }
+  .about-pillars { grid-template-columns: 1fr; gap: 16px; }
+  .about-values { grid-template-columns: repeat(2, 1fr); }
+  .values-box { padding: 24px; margin-top: 16px; }
   .cta-section h2 { font-size: 1.6rem; }
 }
 @media (max-width: 576px) {
@@ -995,7 +1096,8 @@ section { position: relative; }
   .hero-cta-group { flex-direction: column; }
   .btn-gold, .btn-outline-gold { justify-content: center; }
   .stat-label { font-size: 0.55rem; }
-  .stat-value { font-size: 0.8rem; }
+  .stat-value { font-size: 0.78rem; }
+  .about-values { grid-template-columns: repeat(2, 1fr); }
   .top-bar .contact-item span { display: none; }
 }
 </style>
@@ -1083,24 +1185,25 @@ section { position: relative; }
       <div class="col-lg-8">
         <div class="hero-tag animate fadeInUp">
           <span class="dot"></span>
-          Private Financial & Real Estate Advisory
+          <span data-lang="es" class="inline-lang active">Gestión integral de patrimonio, activos y negocios con <span class="highlight" style="background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">visión de largo plazo</span></span>
+          <span data-lang="en" class="inline-lang">Comprehensive asset, wealth & business management with <span class="highlight" style="background:linear-gradient(135deg,var(--gold),var(--gold-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">long-term vision</span></span>
         </div>
         <h1 class="animate fadeInUp delay-1">
           <span data-lang="es" class="inline-lang active">
-            Gestión de Activos y Patrimonio<br>
-            <span class="highlight">con Visión Estratégica</span>
+            Gestión de Patrimonio, Activos y Negocios<br>
+            <span class="highlight">con Visión de Largo Plazo</span>
           </span>
           <span data-lang="en" class="inline-lang">
-            Asset & Wealth Management<br>
-            <span class="highlight">with Strategic Vision</span>
+            Wealth, Asset & Business Management<br>
+            <span class="highlight">with a Long-Term Vision</span>
           </span>
         </h1>
         <p class="hero-lead animate fadeInUp delay-2">
           <span data-lang="es" class="inline-lang active">
-            En JEMP GLOBAL acompañamos a empresarios, inversionistas y familias en la administración de activos inmobiliarios y la gestión patrimonial, con estrategias integradas para preservar y hacer crecer su capital.
+            JEMP GLOBAL acompañamos a personas, familias, empresas y emprendedores en la estructuración, gestión y desarrollo de su patrimonio, mediante estrategias integrales orientadas a preservar, organizar y desarrollar su valor con visión de largo plazo.
           </span>
           <span data-lang="en" class="inline-lang">
-            At JEMP GLOBAL, we guide entrepreneurs, investors and families in real estate asset management and wealth management, with integrated strategies to preserve and grow their capital.
+            At JEMP GLOBAL we support individuals, families, companies and entrepreneurs in structuring, managing and developing their assets through comprehensive strategies aimed at preserving, organizing and enhancing their value with a long-term vision.
           </span>
         </p>
         <div class="hero-cta-group animate fadeInUp delay-3">
@@ -1119,41 +1222,45 @@ section { position: relative; }
     <div class="hero-stats-grid animate fadeInUp delay-4">
       <div class="hero-stat-card">
         <div class="stat-divider"></div>
-        <div class="stat-icon"><i class="bi bi-bullseye"></i></div>
+        <div class="stat-icon"><i class="bi bi-shield-check"></i></div>
         <div class="stat-label">
           <span data-lang="es" class="inline-lang active">Objetivo</span><span data-lang="en" class="inline-lang">Objective</span>
         </div>
         <div class="stat-value">
-          <span data-lang="es" class="inline-lang active">Preservar y hacer crecer el capital</span><span data-lang="en" class="inline-lang">Preserve & grow capital</span>
+          <span data-lang="es" class="inline-lang active">Preservar<br>Organizar<br>Desarrollar el patrimonio.</span>
+          <span data-lang="en" class="inline-lang">Preserve<br>Organize<br>Develop wealth.</span>
         </div>
       </div>
       <div class="hero-stat-card">
         <div class="stat-divider"></div>
-        <div class="stat-icon"><i class="bi bi-compass"></i></div>
+        <div class="stat-icon"><i class="bi bi-grid-3x3-gap"></i></div>
         <div class="stat-label">
-          <span data-lang="es" class="inline-lang active">Enfoque</span><span data-lang="en" class="inline-lang">Focus</span>
+          <span data-lang="es" class="inline-lang active">Áreas Estratégicas</span><span data-lang="en" class="inline-lang">Strategic Areas</span>
         </div>
         <div class="stat-value">
-          <span data-lang="es" class="inline-lang active">Inmobiliario, financiero y patrimonial</span><span data-lang="en" class="inline-lang">Real estate, financial & wealth</span>
+          <span data-lang="es" class="inline-lang active">Bienes Raíces<br>Mercado de Capitales<br>Negocios<br>Franquicias</span>
+          <span data-lang="en" class="inline-lang">Real Estate<br>Capital Markets<br>Business<br>Franchises</span>
         </div>
       </div>
       <div class="hero-stat-card">
         <div class="stat-divider"></div>
         <div class="stat-icon"><i class="bi bi-people"></i></div>
         <div class="stat-label">
-          <span data-lang="es" class="inline-lang active">Cliente</span><span data-lang="en" class="inline-lang">Client</span>
+          <span data-lang="es" class="inline-lang active">Clientes</span><span data-lang="en" class="inline-lang">Clients</span>
         </div>
         <div class="stat-value">
-          <span data-lang="es" class="inline-lang active">Empresarios, familias, inversionistas</span><span data-lang="en" class="inline-lang">Entrepreneurs, families, investors</span>
+          <span data-lang="es" class="inline-lang active">Personas<br>Familias<br>Empresas<br>Emprendedores</span>
+          <span data-lang="en" class="inline-lang">Individuals<br>Families<br>Companies<br>Entrepreneurs</span>
         </div>
       </div>
       <div class="hero-stat-card">
-        <div class="stat-icon"><i class="bi bi-graph-up-arrow"></i></div>
+        <div class="stat-icon"><i class="bi bi-stars"></i></div>
         <div class="stat-label">
           <span data-lang="es" class="inline-lang active">Resultado</span><span data-lang="en" class="inline-lang">Outcome</span>
         </div>
         <div class="stat-value">
-          <span data-lang="es" class="inline-lang active">Claridad, control y protección</span><span data-lang="en" class="inline-lang">Clarity, control & protection</span>
+          <span data-lang="es" class="inline-lang active">Claridad estratégica<br>Estructura patrimonial<br>Creación de valor</span>
+          <span data-lang="en" class="inline-lang">Strategic clarity<br>Wealth structure<br>Value creation</span>
         </div>
       </div>
     </div>
@@ -1166,7 +1273,7 @@ section { position: relative; }
     <div class="text-center mb-5">
       <div class="section-label justify-content-center">
         <span class="line"></span>
-        <span data-lang="es" class="inline-lang active">Líneas de negocio</span><span data-lang="en" class="inline-lang">Business lines</span>
+        <span data-lang="es" class="inline-lang active">Líneas de acción</span><span data-lang="en" class="inline-lang">Lines of action</span>
         <span class="line"></span>
       </div>
       <h2 class="section-title">
@@ -1174,137 +1281,132 @@ section { position: relative; }
         <span data-lang="en" class="inline-lang">Comprehensive solutions for your wealth</span>
       </h2>
       <p class="section-sub mx-auto">
-        <span data-lang="es" class="inline-lang active">Integramos la administración de activos inmobiliarios, la gestión patrimonial y los servicios de inversión en una sola estrategia.</span>
-        <span data-lang="en" class="inline-lang">We integrate real estate asset management, wealth management and investment services into a single strategy.</span>
+        <span data-lang="es" class="inline-lang active">Integramos patrimonio, activos y negocios bajo una visión estratégica. Estructuramos y gestionamos soluciones orientadas a preservar, desarrollar y generar valor.</span>
+        <span data-lang="en" class="inline-lang">We integrate wealth, assets and business under a strategic vision. We structure and manage solutions aimed at preserving, developing and generating value.</span>
       </p>
     </div>
 
     <div class="row g-4">
-      <div class="col-lg-4 animate fadeInUp">
+      <!-- Card 1: Consejería Patrimonial -->
+      <div class="col-lg-6 animate fadeInUp">
         <div class="service-card">
           <div class="service-card-img">
-            <img src="img/asset-management.jpg" alt="Asset Management" loading="lazy">
+            <img src="img/asset-management.jpg" alt="Consejería Patrimonial" loading="lazy">
             <div class="img-overlay"></div>
-            <div class="card-icon-badge"><i class="bi bi-building"></i></div>
+            <div class="card-icon-badge"><i class="bi bi-person-check"></i></div>
           </div>
           <div class="service-card-body">
             <h3>
-              <span data-lang="es" class="inline-lang active">Administración de Activos Inmobiliarios</span>
-              <span data-lang="en" class="inline-lang">Real Estate Asset Management</span>
+              <span data-lang="es" class="inline-lang active">01 · Consejería Patrimonial</span>
+              <span data-lang="en" class="inline-lang">01 · Wealth Advisory</span>
             </h3>
             <p>
-              <span data-lang="es" class="inline-lang active">Gestionamos y asesoramos la compra, venta, arrendamiento y administración de terrenos, edificios, lotes y activos inmobiliarios, maximizando su rendimiento y valor patrimonial.</span>
-              <span data-lang="en" class="inline-lang">We manage and advise on the purchase, sale, leasing and administration of land, buildings, lots and real estate assets, maximizing their performance and value.</span>
+              <span data-lang="es" class="inline-lang active">Acompañamos a personas, familias, empresarios y emprendedores en la toma de decisiones sobre su patrimonio, activos y recursos, con una visión integral y de largo plazo.</span>
+              <span data-lang="en" class="inline-lang">We support individuals, families, business owners and entrepreneurs in making decisions about their wealth, assets and resources, with a comprehensive, long-term vision.</span>
             </p>
             <ul>
-              <li><span data-lang="es" class="inline-lang active">Terrenos, edificios y lotes</span><span data-lang="en" class="inline-lang">Land, buildings and lots</span></li>
-              <li><span data-lang="es" class="inline-lang active">Valuación y análisis de rendimiento</span><span data-lang="en" class="inline-lang">Valuation and performance analysis</span></li>
-              <li><span data-lang="es" class="inline-lang active">Asesoría en compra, venta y arrendamiento</span><span data-lang="en" class="inline-lang">Buy, sell and lease advisory</span></li>
-              <li><span data-lang="es" class="inline-lang active">Gestión de cartera inmobiliaria</span><span data-lang="en" class="inline-lang">Real estate portfolio management</span></li>
-              <li><span data-lang="es" class="inline-lang active">Due diligence y estructuración de activos</span><span data-lang="en" class="inline-lang">Due diligence and asset structuring</span></li>
+              <li><span data-lang="es" class="inline-lang active">Diagnóstico y estructuración patrimonial</span><span data-lang="en" class="inline-lang">Wealth diagnosis and structuring</span></li>
+              <li><span data-lang="es" class="inline-lang active">Planificación estratégica del patrimonio</span><span data-lang="en" class="inline-lang">Strategic wealth planning</span></li>
+              <li><span data-lang="es" class="inline-lang active">Análisis de activos y oportunidades</span><span data-lang="en" class="inline-lang">Asset and opportunity analysis</span></li>
+              <li><span data-lang="es" class="inline-lang active">Estrategias de diversificación y protección</span><span data-lang="en" class="inline-lang">Diversification and protection strategies</span></li>
+              <li><span data-lang="es" class="inline-lang active">Acompañamiento en decisiones patrimoniales</span><span data-lang="en" class="inline-lang">Support in wealth decisions</span></li>
             </ul>
           </div>
         </div>
       </div>
 
-      <div class="col-lg-4 animate fadeInUp delay-1">
+      <!-- Card 2: Administración de Activos Privados -->
+      <div class="col-lg-6 animate fadeInUp delay-1">
         <div class="service-card">
           <div class="service-card-img">
-            <img src="img/wealth-management.jpg" alt="Wealth Management" loading="lazy">
+            <img src="img/wealth-management.jpg" alt="Administración de Activos Privados" loading="lazy">
             <div class="img-overlay"></div>
-            <div class="card-icon-badge"><i class="bi bi-graph-up-arrow"></i></div>
+            <div class="card-icon-badge"><i class="bi bi-building-lock"></i></div>
           </div>
           <div class="service-card-body">
             <h3>
-              <span data-lang="es" class="inline-lang active">Gestión Patrimonial</span>
-              <span data-lang="en" class="inline-lang">Wealth Management</span>
+              <span data-lang="es" class="inline-lang active">02 · Administración de Activos Privados</span>
+              <span data-lang="en" class="inline-lang">02 · Private Asset Management</span>
             </h3>
             <p>
-              <span data-lang="es" class="inline-lang active">Asesoramos a personas y familias en la administración de su capital, diseñando estrategias de inversión personalizadas y brindando acceso a mercados de capitales para hacer crecer su patrimonio.</span>
-              <span data-lang="en" class="inline-lang">We advise individuals and families on capital management, designing personalized investment strategies and providing access to capital markets to grow their wealth.</span>
+              <span data-lang="es" class="inline-lang active">Acompañamos la gestión y supervisión estratégica de activos privados de personas, familias y empresas, mediante procesos orientados a preservar su valor, optimizar su desempeño y desarrollar su potencial.</span>
+              <span data-lang="en" class="inline-lang">We support the strategic management and oversight of private assets for individuals, families and companies through processes aimed at preserving their value, optimizing performance and developing their potential.</span>
             </p>
             <ul>
-              <li><span data-lang="es" class="inline-lang active">Asesoría de capitales y planificación financiera</span><span data-lang="en" class="inline-lang">Capital advisory and financial planning</span></li>
-              <li><span data-lang="es" class="inline-lang active">Estrategias de inversión personalizadas</span><span data-lang="en" class="inline-lang">Personalized investment strategies</span></li>
-              <li><span data-lang="es" class="inline-lang active">Acceso a mercados de capitales (acciones, bonos, fondos)</span><span data-lang="en" class="inline-lang">Capital markets access (stocks, bonds, funds)</span></li>
-              <li><span data-lang="es" class="inline-lang active">Diversificación y gestión de riesgo</span><span data-lang="en" class="inline-lang">Diversification and risk management</span></li>
-              <li><span data-lang="es" class="inline-lang active">Protección y crecimiento patrimonial a largo plazo</span><span data-lang="en" class="inline-lang">Long-term wealth protection and growth</span></li>
+              <li><span data-lang="es" class="inline-lang active">Análisis y diagnóstico de activos</span><span data-lang="en" class="inline-lang">Asset analysis and diagnosis</span></li>
+              <li><span data-lang="es" class="inline-lang active">Evaluación de rendimiento y generación de flujos</span><span data-lang="en" class="inline-lang">Performance and cash flow generation assessment</span></li>
+              <li><span data-lang="es" class="inline-lang active">Estructuración y optimización de activos</span><span data-lang="en" class="inline-lang">Asset structuring and optimization</span></li>
+              <li><span data-lang="es" class="inline-lang active">Seguimiento, control y reportes de gestión</span><span data-lang="en" class="inline-lang">Monitoring, control and management reporting</span></li>
+              <li><span data-lang="es" class="inline-lang active">Estrategias de preservación y desarrollo patrimonial</span><span data-lang="en" class="inline-lang">Wealth preservation and development strategies</span></li>
             </ul>
           </div>
         </div>
       </div>
 
-      <div class="col-lg-4 animate fadeInUp delay-2">
+      <!-- Card 3: Administración de Activos Propios -->
+      <div class="col-lg-6 animate fadeInUp delay-2">
         <div class="service-card">
           <div class="service-card-img">
-            <img src="img/invest-services.jpg" alt="Investment Services" loading="lazy">
+            <img src="img/invest-services.jpg" alt="Administración de Activos Propios" loading="lazy">
             <div class="img-overlay"></div>
-            <div class="card-icon-badge"><i class="bi bi-arrow-up-right"></i></div>
+            <div class="card-icon-badge"><i class="bi bi-bank"></i></div>
           </div>
           <div class="service-card-body">
             <h3>
-              <span data-lang="es" class="inline-lang active">Servicios de Inversiones</span>
-              <span data-lang="en" class="inline-lang">Investment Services</span>
+              <span data-lang="es" class="inline-lang active">03 · Administración de Activos Propios</span>
+              <span data-lang="en" class="inline-lang">03 · Own Asset Management</span>
             </h3>
             <p>
-              <span data-lang="es" class="inline-lang active">Diseñamos estrategias de inversión alineadas a sus objetivos, horizonte de tiempo, perfil de riesgo y necesidad de liquidez.</span>
-              <span data-lang="en" class="inline-lang">We design investment strategies aligned with your goals, time horizon, risk profile and liquidity needs.</span>
+              <span data-lang="es" class="inline-lang active">Gestionamos estratégicamente los activos de JEMP GLOBAL, identificando oportunidades para optimizar su rendimiento, desarrollar nuevos flujos y fortalecer nuestro patrimonio empresarial.</span>
+              <span data-lang="en" class="inline-lang">We strategically manage JEMP GLOBAL's assets, identifying opportunities to optimize performance, develop new revenue streams and strengthen our corporate wealth.</span>
             </p>
             <ul>
-              <li><span data-lang="es" class="inline-lang active">Perfilamiento del inversionista.</span><span data-lang="en" class="inline-lang">Investor profiling.</span></li>
-              <li><span data-lang="es" class="inline-lang active">Asignación estratégica de activos.</span><span data-lang="en" class="inline-lang">Strategic asset allocation.</span></li>
-              <li><span data-lang="es" class="inline-lang active">Evaluación de riesgo y diversificación.</span><span data-lang="en" class="inline-lang">Risk assessment and diversification.</span></li>
-              <li><span data-lang="es" class="inline-lang active">Análisis de portafolio y oportunidades.</span><span data-lang="en" class="inline-lang">Portfolio analysis and opportunities.</span></li>
-              <li><span data-lang="es" class="inline-lang active">Roadmap de inversión a largo plazo.</span><span data-lang="en" class="inline-lang">Long-term investment roadmap.</span></li>
+              <li><span data-lang="es" class="inline-lang active">Gestión y optimización de activos</span><span data-lang="en" class="inline-lang">Asset management and optimization</span></li>
+              <li><span data-lang="es" class="inline-lang active">Evaluación de oportunidades</span><span data-lang="en" class="inline-lang">Opportunity assessment</span></li>
+              <li><span data-lang="es" class="inline-lang active">Desarrollo de activos productivos</span><span data-lang="en" class="inline-lang">Development of productive assets</span></li>
+              <li><span data-lang="es" class="inline-lang active">Generación y diversificación de flujos</span><span data-lang="en" class="inline-lang">Revenue generation and diversification</span></li>
+              <li><span data-lang="es" class="inline-lang active">Revalorización y crecimiento patrimonial</span><span data-lang="en" class="inline-lang">Asset revaluation and wealth growth</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Gestión de Negocios -->
+      <div class="col-lg-6 animate fadeInUp delay-3">
+        <div class="service-card">
+          <div class="service-card-img">
+            <img src="img/cover-removebg.png" alt="Gestión de Negocios" class="img-banner" loading="lazy">
+            <div class="img-overlay"></div>
+            <div class="card-icon-badge"><i class="bi bi-briefcase"></i></div>
+          </div>
+          <div class="service-card-body">
+            <h3>
+              <span data-lang="es" class="inline-lang active">04 · Gestión de Negocios</span>
+              <span data-lang="en" class="inline-lang">04 · Business Management</span>
+            </h3>
+            <p>
+              <span data-lang="es" class="inline-lang active">Estructuramos, desarrollamos y gestionamos negocios con potencial de crecimiento, integrando recursos, activos, conocimiento y alianzas estratégicas.</span>
+              <span data-lang="en" class="inline-lang">We structure, develop and manage businesses with growth potential, integrating resources, assets, knowledge and strategic alliances.</span>
+            </p>
+            <ul>
+              <li><span data-lang="es" class="inline-lang active">Estructuración y desarrollo de negocios</span><span data-lang="en" class="inline-lang">Business structuring and development</span></li>
+              <li><span data-lang="es" class="inline-lang active">Gestión administrativa y financiera</span><span data-lang="en" class="inline-lang">Administrative and financial management</span></li>
+              <li><span data-lang="es" class="inline-lang active">Servicios contables y tributarios</span><span data-lang="en" class="inline-lang">Accounting and tax services</span></li>
+              <li><span data-lang="es" class="inline-lang active">Desarrollo de alianzas estratégicas</span><span data-lang="en" class="inline-lang">Strategic alliance development</span></li>
+              <li><span data-lang="es" class="inline-lang active">Escalabilidad, rentabilidad y generación de valor</span><span data-lang="en" class="inline-lang">Scalability, profitability and value generation</span></li>
             </ul>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- PROCESS -->
-<section class="invest-services" id="invest-services">
-  <div class="container">
-    <div class="text-center mb-5">
-      <div class="section-label justify-content-center">
-        <span class="line"></span>
-        <span data-lang="es" class="inline-lang active">Servicios de inversión</span><span data-lang="en" class="inline-lang">Investment services</span>
-        <span class="line"></span>
-      </div>
-      <h2 class="section-title">
-        <span data-lang="es" class="inline-lang active">Estrategias de inversión con visión patrimonial</span>
-        <span data-lang="en" class="inline-lang">Investment strategies with wealth vision</span>
-      </h2>
-      <p class="section-sub mx-auto">
-        <span data-lang="es" class="inline-lang active">Diseñamos estrategias de inversión alineadas a sus objetivos, horizonte de tiempo, perfil de riesgo y necesidad de liquidez.</span>
-        <span data-lang="en" class="inline-lang">We design investment strategies aligned with your goals, time horizon, risk profile and liquidity needs.</span>
-      </p>
-    </div>
-    <div class="row justify-content-center">
-      <div class="col-lg-8 animate fadeInUp">
-        <div class="invest-detail-card">
-          <div class="icon-row">
-            <div class="icon-box"><i class="bi bi-arrow-up-right"></i></div>
-            <h3>
-              <span data-lang="es" class="inline-lang active">Servicios de inversiones</span>
-              <span data-lang="en" class="inline-lang">Investment services</span>
-            </h3>
-          </div>
-          <p>
-            <span data-lang="es" class="inline-lang active">Diseñamos estrategias de inversión alineadas a tus objetivos, horizonte de tiempo, perfil de riesgo y necesidad de liquidez.</span>
-            <span data-lang="en" class="inline-lang">We design investment strategies aligned with your goals, time horizon, risk profile and liquidity needs.</span>
-          </p>
-          <ul>
-            <li><span data-lang="es" class="inline-lang active">Perfilamiento del inversionista.</span><span data-lang="en" class="inline-lang">Investor profiling.</span></li>
-            <li><span data-lang="es" class="inline-lang active">Asignación estratégica de activos.</span><span data-lang="en" class="inline-lang">Strategic asset allocation.</span></li>
-            <li><span data-lang="es" class="inline-lang active">Evaluación de riesgo y diversificación.</span><span data-lang="en" class="inline-lang">Risk assessment and diversification.</span></li>
-            <li><span data-lang="es" class="inline-lang active">Análisis de portafolio y oportunidades.</span><span data-lang="en" class="inline-lang">Portfolio analysis and opportunities.</span></li>
-            <li><span data-lang="es" class="inline-lang active">Roadmap de inversión a largo plazo.</span><span data-lang="en" class="inline-lang">Long-term investment roadmap.</span></li>
-          </ul>
-        </div>
-      </div>
+    <!-- Test Button -->
+    <div class="test-btn-wrapper">
+      <a href="test-patrimonial.html" class="btn-gold">
+        <i class="bi bi-clipboard-check"></i>
+        <span data-lang="es" class="inline-lang active">Hacer el Test Patrimonial</span>
+        <span data-lang="en" class="inline-lang">Take the Wealth Assessment</span>
+      </a>
     </div>
   </div>
 </section>
@@ -1320,12 +1422,12 @@ section { position: relative; }
         <span class="line"></span>
       </div>
       <h2 class="section-title">
-        <span data-lang="es" class="inline-lang active">De la estrategia a la ejecución</span>
-        <span data-lang="en" class="inline-lang">From strategy to execution</span>
+        <span data-lang="es" class="inline-lang active">De la estrategia a la gestión</span>
+        <span data-lang="en" class="inline-lang">From strategy to management</span>
       </h2>
       <p class="section-sub mx-auto">
-        <span data-lang="es" class="inline-lang active">Convertimos sus objetivos patrimoniales en resultados concretos con una metodología clara y probada.</span>
-        <span data-lang="en" class="inline-lang">We turn your wealth objectives into concrete results with a clear and proven methodology.</span>
+        <span data-lang="es" class="inline-lang active">Transformamos objetivos patrimoniales y empresariales en decisiones estructuradas, acciones concretas y procesos de gestión con visión de largo plazo.</span>
+        <span data-lang="en" class="inline-lang">We transform wealth and business objectives into structured decisions, concrete actions and management processes with a long-term vision.</span>
       </p>
     </div>
 
@@ -1338,36 +1440,33 @@ section { position: relative; }
               <span data-lang="es" class="inline-lang active">Diagnóstico</span><span data-lang="en" class="inline-lang">Diagnosis</span>
             </h4>
             <p>
-              <span data-lang="es" class="inline-lang active">Analizamos su situación actual: activos, pasivos, ingresos, inversiones y objetivos patrimoniales.</span>
-              <span data-lang="en" class="inline-lang">We analyze your current situation: assets, liabilities, income, investments and wealth goals.</span>
+              <span data-lang="es" class="inline-lang active">Analizamos la situación patrimonial y empresarial: activos, obligaciones, flujos, negocios, oportunidades y objetivos.</span>
+              <span data-lang="en" class="inline-lang">We analyze the wealth and business situation: assets, liabilities, cash flows, businesses, opportunities and objectives.</span>
             </p>
-            <div class="step-icon-below"><i class="bi bi-arrow-right d-md-none d-lg-block"></i></div>
           </div>
         </div>
         <div class="col-lg-3 col-md-6 animate fadeInUp delay-1">
           <div class="step-item">
             <div class="step-badge">02</div>
             <h4>
-              <span data-lang="es" class="inline-lang active">Estrategia</span><span data-lang="en" class="inline-lang">Strategy</span>
+              <span data-lang="es" class="inline-lang active">Estructuración</span><span data-lang="en" class="inline-lang">Structuring</span>
             </h4>
             <p>
-              <span data-lang="es" class="inline-lang active">Diseñamos un plan personalizado de inversión y gestión de activos alineado a sus metas.</span>
-              <span data-lang="en" class="inline-lang">We design a personalized investment and asset management plan aligned with your goals.</span>
+              <span data-lang="es" class="inline-lang active">Diseñamos alternativas y estrategias para organizar, proteger, desarrollar y optimizar el patrimonio y los activos.</span>
+              <span data-lang="en" class="inline-lang">We design alternatives and strategies to organize, protect, develop and optimize wealth and assets.</span>
             </p>
-            <div class="step-icon-below"><i class="bi bi-arrow-right d-md-none d-lg-block"></i></div>
           </div>
         </div>
         <div class="col-lg-3 col-md-6 animate fadeInUp delay-2">
           <div class="step-item">
             <div class="step-badge">03</div>
             <h4>
-              <span data-lang="es" class="inline-lang active">Ejecución</span><span data-lang="en" class="inline-lang">Execution</span>
+              <span data-lang="es" class="inline-lang active">Implementación</span><span data-lang="en" class="inline-lang">Implementation</span>
             </h4>
             <p>
-              <span data-lang="es" class="inline-lang active">Implementamos las estrategias definidas con acompañamiento permanente en cada paso.</span>
-              <span data-lang="en" class="inline-lang">We implement the defined strategies with permanent support at every step.</span>
+              <span data-lang="es" class="inline-lang active">Llevamos las estrategias definidas a la acción, coordinando recursos, procesos, aliados y oportunidades.</span>
+              <span data-lang="en" class="inline-lang">We put defined strategies into action, coordinating resources, processes, partners and opportunities.</span>
             </p>
-            <div class="step-icon-below"><i class="bi bi-arrow-right d-md-none d-lg-block"></i></div>
           </div>
         </div>
         <div class="col-lg-3 col-md-6 animate fadeInUp delay-3">
@@ -1377,8 +1476,8 @@ section { position: relative; }
               <span data-lang="es" class="inline-lang active">Seguimiento</span><span data-lang="en" class="inline-lang">Monitoring</span>
             </h4>
             <p>
-              <span data-lang="es" class="inline-lang active">Monitoreamos el rendimiento y ajustamos las estrategias según la evolución del mercado y sus necesidades.</span>
-              <span data-lang="en" class="inline-lang">We monitor performance and adjust strategies based on market evolution and your needs.</span>
+              <span data-lang="es" class="inline-lang active">Evaluamos avances, resultados y desempeño para identificar oportunidades de mejora y ajustar la estrategia cuando sea necesario.</span>
+              <span data-lang="en" class="inline-lang">We evaluate progress, results and performance to identify improvement opportunities and adjust the strategy when necessary.</span>
             </p>
           </div>
         </div>
@@ -1390,14 +1489,15 @@ section { position: relative; }
 <!-- ABOUT -->
 <section class="about" id="about">
   <div class="container">
+    <!-- Fila 1: Imagen + titulo/parrafo -->
     <div class="row g-5 align-items-center">
-      <div class="col-lg-5 animate fadeInLeft">
+      <div class="col-lg-6 animate fadeInLeft">
         <div class="about-image-wrap">
           <img src="img/about-team.jpg" alt="JEMP GLOBAL Team" loading="lazy">
           <div class="about-image-accent"></div>
         </div>
       </div>
-      <div class="col-lg-6 offset-lg-1 animate fadeInRight">
+      <div class="col-lg-6 animate fadeInRight">
         <div class="about-text">
           <div class="section-label">
             <span class="line"></span>
@@ -1408,43 +1508,101 @@ section { position: relative; }
             <span data-lang="en" class="inline-lang">Commitment to your wealth</span>
           </h2>
           <p>
-            <span data-lang="es" class="inline-lang active">En JEMP GLOBAL combinamos experiencia en el sector inmobiliario y financiero para ofrecer un servicio integral de gestión patrimonial y de activos. Nuestro equipo trabaja con integridad, excelencia y cercanía para superar las expectativas de cada cliente.</span>
-            <span data-lang="en" class="inline-lang">At JEMP GLOBAL we combine experience in the real estate and financial sectors to offer comprehensive asset and wealth management services. Our team works with integrity, excellence and closeness to exceed each client's expectations.</span>
+            <span data-lang="es" class="inline-lang active"><strong style="color:var(--navy);">Construimos valor con visión de largo plazo</strong> — En JEMP GLOBAL integramos estrategia patrimonial, gestión de activos y desarrollo de negocios para ayudar a personas, familias y empresas a tomar mejores decisiones, estructurar oportunidades y construir patrimonio sostenible.</span>
+            <span data-lang="en" class="inline-lang"><strong style="color:var(--navy);">We build value with a long-term vision</strong> — At JEMP GLOBAL we integrate wealth strategy, asset management and business development to help individuals, families and companies make better decisions, structure opportunities and build sustainable wealth.</span>
           </p>
-
-          <div class="about-values">
-            <div class="value-pill">
-              <i class="bi bi-eye"></i>
-              <h5>
-                <span data-lang="es" class="inline-lang active">Visión</span><span data-lang="en" class="inline-lang">Vision</span>
-              </h5>
-              <p style="font-size:0.75rem;color:var(--slate);margin:4px 0 0;line-height:1.4;">
-                <span data-lang="es" class="inline-lang active">Ser el socio de confianza en gestión patrimonial</span>
-                <span data-lang="en" class="inline-lang">Be the trusted partner in wealth management</span>
-              </p>
-            </div>
-            <div class="value-pill">
-              <i class="bi bi-bullseye"></i>
-              <h5>
-                <span data-lang="es" class="inline-lang active">Misión</span><span data-lang="en" class="inline-lang">Mission</span>
-              </h5>
-              <p style="font-size:0.75rem;color:var(--slate);margin:4px 0 0;line-height:1.4;">
-                <span data-lang="es" class="inline-lang active">Soluciones integrales con enfoque estratégico y ético</span>
-                <span data-lang="en" class="inline-lang">Integrated solutions with strategic and ethical focus</span>
-              </p>
-            </div>
-            <div class="value-pill">
-              <i class="bi bi-heart"></i>
-              <h5>
-                <span data-lang="es" class="inline-lang active">Valores</span><span data-lang="en" class="inline-lang">Values</span>
-              </h5>
-              <p style="font-size:0.75rem;color:var(--slate);margin:4px 0 0;line-height:1.4;">
-                <span data-lang="es" class="inline-lang active">Integridad, excelencia y cercanía</span>
-                <span data-lang="en" class="inline-lang">Integrity, excellence and closeness</span>
-              </p>
-            </div>
-          </div>
+          <p>
+            <span data-lang="es" class="inline-lang active">Nuestra visión combina disciplina empresarial, pensamiento estratégico y creación de valor, con una perspectiva de largo plazo orientada a preservar lo construido, desarrollar nuevas oportunidades y generar un legado.</span>
+            <span data-lang="en" class="inline-lang">Our vision combines business discipline, strategic thinking and value creation, with a long-term perspective aimed at preserving what has been built, developing new opportunities and generating a legacy.</span>
+          </p>
         </div>
+      </div>
+    </div>
+
+    <!-- Fila 2: Vision | Mision (ancho completo) -->
+    <div class="about-pillars">
+      <!-- Vision -->
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="bi bi-eye"></i></div>
+        <h4>
+          <span data-lang="es" class="inline-lang active">Visión</span>
+          <span data-lang="en" class="inline-lang">Vision</span>
+        </h4>
+        <p>
+          <span data-lang="es" class="inline-lang active">Ser una firma de referencia en gestión patrimonial y desarrollo de negocios desde Latinoamérica, reconocida por integrar estrategia, activos y oportunidades para construir valor sostenible y patrimonio de largo plazo.</span>
+          <span data-lang="en" class="inline-lang">To be a reference firm in wealth management and business development from Latin America, recognized for integrating strategy, assets and opportunities to build sustainable value and long-term wealth.</span>
+        </p>
+      </div>
+      <!-- Mision -->
+      <div class="pillar-card">
+        <div class="pillar-icon"><i class="bi bi-bullseye"></i></div>
+        <h4>
+          <span data-lang="es" class="inline-lang active">Misión</span>
+          <span data-lang="en" class="inline-lang">Mission</span>
+        </h4>
+        <p>
+          <span data-lang="es" class="inline-lang active">Acompañar a personas, familias, empresas y emprendedores en la gestión y desarrollo de su patrimonio, activos y negocios, mediante soluciones estratégicas, estructuradas y éticas que contribuyan a preservar, desarrollar y generar valor.</span>
+          <span data-lang="en" class="inline-lang">To support individuals, families, companies and entrepreneurs in the management and development of their wealth, assets and businesses through strategic, structured and ethical solutions that contribute to preserving, developing and generating value.</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Fila 3: Valores, 1 fila de 6 (encerrados en box con título) -->
+    <div class="values-box">
+      <div class="values-box-title">
+        <i class="bi bi-heart"></i>
+        <span data-lang="es" class="inline-lang active">Valores</span>
+        <span data-lang="en" class="inline-lang">Values</span>
+      </div>
+      <div class="about-values">
+      <div class="value-card">
+        <div class="value-icon"><i class="bi bi-shield-check"></i></div>
+        <h5><span data-lang="es" class="inline-lang active">Integridad</span><span data-lang="en" class="inline-lang">Integrity</span></h5>
+        <p>
+          <span data-lang="es" class="inline-lang active">Actuamos con transparencia, responsabilidad y coherencia en cada decisión.</span>
+          <span data-lang="en" class="inline-lang">We act with transparency, responsibility and coherence in every decision.</span>
+        </p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><i class="bi bi-hourglass-split"></i></div>
+        <h5><span data-lang="es" class="inline-lang active">Visión de largo plazo</span><span data-lang="en" class="inline-lang">Long-term vision</span></h5>
+        <p>
+          <span data-lang="es" class="inline-lang active">Priorizamos la construcción de valor sostenible sobre los resultados inmediatos.</span>
+          <span data-lang="en" class="inline-lang">We prioritize building sustainable value over immediate results.</span>
+        </p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><i class="bi bi-clipboard-check"></i></div>
+        <h5><span data-lang="es" class="inline-lang active">Disciplina</span><span data-lang="en" class="inline-lang">Discipline</span></h5>
+        <p>
+          <span data-lang="es" class="inline-lang active">Analizamos, estructuramos y ejecutamos con método, criterio y responsabilidad.</span>
+          <span data-lang="en" class="inline-lang">We analyze, structure and execute with method, judgment and responsibility.</span>
+        </p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><i class="bi bi-award"></i></div>
+        <h5><span data-lang="es" class="inline-lang active">Excelencia</span><span data-lang="en" class="inline-lang">Excellence</span></h5>
+        <p>
+          <span data-lang="es" class="inline-lang active">Buscamos mejorar continuamente la calidad de nuestras decisiones, procesos y resultados.</span>
+          <span data-lang="en" class="inline-lang">We continuously seek to improve the quality of our decisions, processes and results.</span>
+        </p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><i class="bi bi-shield-lock"></i></div>
+        <h5><span data-lang="es" class="inline-lang active">Confianza</span><span data-lang="en" class="inline-lang">Trust</span></h5>
+        <p>
+          <span data-lang="es" class="inline-lang active">Construimos relaciones profesionales basadas en transparencia, confidencialidad y cumplimiento.</span>
+          <span data-lang="en" class="inline-lang">We build professional relationships based on transparency, confidentiality and compliance.</span>
+        </p>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><i class="bi bi-graph-up-arrow"></i></div>
+        <h5><span data-lang="es" class="inline-lang active">Creación de valor</span><span data-lang="en" class="inline-lang">Value creation</span></h5>
+        <p>
+          <span data-lang="es" class="inline-lang active">Cada activo, negocio y oportunidad debe contribuir al crecimiento y fortalecimiento del patrimonio.</span>
+          <span data-lang="en" class="inline-lang">Every asset, business and opportunity must contribute to the growth and strengthening of wealth.</span>
+        </p>
+      </div>
       </div>
     </div>
   </div>
@@ -1455,12 +1613,12 @@ section { position: relative; }
   <div class="cta-gold-top"></div>
   <div class="container text-center">
     <h2 class="animate fadeInUp">
-      <span data-lang="es" class="inline-lang active">Hablemos de su patrimonio</span>
-      <span data-lang="en" class="inline-lang">Let's talk about your wealth</span>
+      <span data-lang="es" class="inline-lang active">Construyamos valor para su patrimonio</span>
+      <span data-lang="en" class="inline-lang">Let's build value for your wealth</span>
     </h2>
     <p class="animate fadeInUp delay-1">
-      <span data-lang="es" class="inline-lang active">Descubra cómo podemos ayudarle a administrar sus activos y hacer crecer su capital con estrategias personalizadas.</span>
-      <span data-lang="en" class="inline-lang">Discover how we can help you manage your assets and grow your capital with personalized strategies.</span>
+      <span data-lang="es" class="inline-lang active">Descubra cómo podemos ayudarle a estructurar, gestionar y desarrollar su patrimonio, activos y negocios con una visión estratégica y de largo plazo.</span>
+      <span data-lang="en" class="inline-lang">Discover how we can help you structure, manage and develop your wealth, assets and businesses with a strategic, long-term vision.</span>
     </p>
     <div class="cta-grid animate fadeInUp delay-2">
       <a href="https://wa.me/573001234567" class="cta-item cta-whatsapp" target="_blank" rel="noopener">
@@ -1485,10 +1643,10 @@ section { position: relative; }
     <div class="row g-4">
       <div class="col-lg-4">
         <div class="footer-brand">JEMP GLOBAL</div>
-        <p class="footer-tagline">Asset & Wealth Management</p>
+        <p class="footer-tagline">Gestión Patrimonial · Activos · Negocios</p>
         <p style="font-size:0.82rem;color:var(--slate);line-height:1.7;max-width:300px;">
-          <span data-lang="es" class="inline-lang active">Administración de activos inmobiliarios y gestión patrimonial con visión estratégica.</span>
-          <span data-lang="en" class="inline-lang">Real estate asset management and wealth management with strategic vision.</span>
+          <span data-lang="es" class="inline-lang active">Gestión estratégica de patrimonio, activos y negocios con visión de largo plazo.</span>
+          <span data-lang="en" class="inline-lang">Strategic wealth, asset and business management with long-term vision.</span>
         </p>
         <div class="footer-social">
           <a href="https://www.linkedin.com/company/jempglobal" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
@@ -1504,6 +1662,7 @@ section { position: relative; }
           <li><a href="#process"><span data-lang="es" class="inline-lang active">Metodología</span><span data-lang="en" class="inline-lang">Methodology</span></a></li>
           <li><a href="#about"><span data-lang="es" class="inline-lang active">Nosotros</span><span data-lang="en" class="inline-lang">About</span></a></li>
           <li><a href="#contact"><span data-lang="es" class="inline-lang active">Contacto</span><span data-lang="en" class="inline-lang">Contact</span></a></li>
+          <li><a href="#"><span data-lang="es" class="inline-lang active">JEMP Academy</span><span data-lang="en" class="inline-lang">JEMP Academy</span></a></li>
         </ul>
       </div>
       <div class="col-lg-3 col-md-4">
@@ -1526,7 +1685,13 @@ section { position: relative; }
         </div>
       </div>
     </div>
-    <div class="footer-bottom">&copy; 2026 JEMP GLOBAL. Todos los derechos reservados. All rights reserved.</div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 JEMP GLOBAL. Todos los derechos reservados. All rights reserved.</div>
+      <div class="footer-disclaimer">
+        <span data-lang="es" class="inline-lang active">Aviso legal: La información contenida en este sitio es de carácter informativo y no constituye oferta pública, captación de fondos, administración de recursos financieros de terceros, intermediación financiera, recomendación personalizada de inversión ni garantía de rentabilidad. Los servicios de JEMP GLOBAL se prestan de acuerdo con el alcance contratado con cada cliente y conforme a la normativa aplicable.</span>
+        <span data-lang="en" class="inline-lang">Legal notice: The information on this site is for informational purposes only and does not constitute a public offering, fund raising, administration of third-party financial resources, financial intermediation, personalized investment recommendation or profitability guarantee. JEMP GLOBAL's services are provided in accordance with the scope contracted with each client and in compliance with applicable regulations.</span>
+      </div>
+    </div>
   </div>
 </footer>
 

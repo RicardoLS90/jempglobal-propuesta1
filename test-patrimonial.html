@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Patrimonial — JEMP GLOBAL</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #A8843C;
+  --gold-light: #F0D890;
+  --gold-dark: #8B6B2C;
+  --bronze: #8B6B2C;
+  --navy: #001830;
+  --navy-light: #0C3048;
+  --navy-dark: #000C18;
+  --ivory: #F5F0E8;
+  --ivory-dark: #EDE5D8;
+  --charcoal: #2C2C2C;
+  --slate: #6B7B8D;
+  --white: #FFFFFF;
+  --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--charcoal);
+  background: var(--ivory);
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-serif {
+  font-family: 'Playfair Display', serif;
+}
+
+.text-gold { color: var(--gold) !important; }
+.text-ivory { color: var(--ivory) !important; }
+.text-slate { color: var(--slate) !important; }
+.bg-navy { background-color: var(--navy) !important; }
+.bg-ivory { background-color: var(--ivory) !important; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(200,148,62,0.1); }
+  50% { box-shadow: 0 0 40px rgba(200,148,62,0.25); }
+}
+
+.animate { opacity: 0; }
+.animate.fadeInUp  { animation: fadeInUp 0.7s ease forwards; }
+.animate.delay-1 { animation-delay: 0.15s; }
+.animate.delay-2 { animation-delay: 0.3s; }
+.animate.delay-3 { animation-delay: 0.45s; }
+
+/* ===== TOP BAR ===== */
+.top-bar {
+  background: var(--navy-dark);
+  padding: 8px 0;
+  font-size: 0.82rem;
+  border-bottom: 1px solid rgba(200,148,62,0.08);
+  position: relative;
+  z-index: 1031;
+}
+.top-bar a {
+  color: var(--slate);
+  text-decoration: none;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.top-bar a:hover { color: var(--gold); }
+.top-bar .divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(255,255,255,0.08);
+  display: inline-block;
+  margin: 0 12px;
+}
+.lang-btn {
+  background: transparent;
+  border: 1px solid rgba(107,123,141,0.3);
+  color: var(--slate);
+  padding: 2px 12px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+  font-family: 'Inter', sans-serif;
+}
+.lang-btn.active, .lang-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgba(200,148,62,0.08);
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  background: rgba(0,24,48,0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 8px 0;
+  transition: var(--transition);
+  border-bottom: 1px solid rgba(168,132,60,0.08);
+}
+.navbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.navbar-brand .logo-img {
+  height: 90px;
+  width: auto;
+}
+.nav-link {
+  color: rgba(255,255,255,0.75) !important;
+  font-weight: 400;
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 6px 14px !important;
+  border-radius: 4px;
+  transition: var(--transition);
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 14px;
+  right: 14px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after { transform: scaleX(1); }
+.nav-link:hover { color: var(--gold) !important; background: rgba(200,148,62,0.05); }
+.nav-cta {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--white) !important;
+  border-radius: 4px;
+  padding: 8px 22px !important;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.nav-cta::after { display: none; }
+.nav-cta:hover {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold)) !important;
+  color: var(--navy) !important;
+}
+
+/* ===== TEST HERO ===== */
+.test-hero {
+  background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
+  padding: 100px 0 60px;
+  position: relative;
+  overflow: hidden;
+}
+.test-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 20%, rgba(200,148,62,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+.test-hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.test-hero h1 {
+  font-size: 2.8rem;
+  color: var(--white);
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+.test-hero h1 .highlight {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.test-hero p {
+  color: rgba(255,255,255,0.6);
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ===== TEST FORM ===== */
+.test-section {
+  padding: 60px 0 80px;
+  background: var(--ivory);
+}
+.test-disclaimer {
+  background: rgba(200,148,62,0.06);
+  border: 1px solid rgba(200,148,62,0.12);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 40px;
+  font-size: 0.82rem;
+  color: var(--slate);
+  line-height: 1.7;
+}
+.test-consent {
+  background: var(--white);
+  border: 1px solid rgba(200,148,62,0.1);
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+}
+.test-consent h4 {
+  font-size: 1rem;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+.test-consent .form-check {
+  margin-bottom: 12px;
+}
+.test-consent .form-check-input {
+  border-color: var(--gold);
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+.test-consent .form-check-input:checked {
+  background-color: var(--gold);
+  border-color: var(--gold);
+}
+.test-consent .form-check-label {
+  font-size: 0.85rem;
+  color: var(--charcoal);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.test-form-card {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 36px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(200,148,62,0.08);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.04);
+}
+.test-form-card h3 {
+  font-size: 1.3rem;
+  color: var(--navy);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.test-form-card h3 .section-num {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.test-form-card .section-desc {
+  font-size: 0.88rem;
+  color: var(--slate);
+  margin-bottom: 24px;
+  padding-left: 48px;
+}
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.form-group label .required {
+  color: var(--gold);
+}
+.form-control, .form-select {
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-family: 'Inter', sans-serif;
+  transition: var(--transition);
+  background: var(--white);
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200,148,62,0.1);
+  outline: none;
+}
+.form-control::placeholder {
+  color: var(--slate);
+  opacity: 0.6;
+}
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.checkbox-group .form-check {
+  padding-left: 0;
+}
+.checkbox-group .form-check-input {
+  border-color: rgba(200,148,62,0.4);
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+}
+.checkbox-group .form-check-input:checked {
+  background-color: var(--gold);
+  border-color: var(--gold);
+}
+.checkbox-group .form-check-label {
+  font-size: 0.85rem;
+  color: var(--charcoal);
+  cursor: pointer;
+}
+.radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.radio-group .form-check-input {
+  border-color: rgba(200,148,62,0.4);
+}
+.radio-group .form-check-input:checked {
+  background-color: var(--gold);
+  border-color: var(--gold);
+}
+.radio-group .form-check-label {
+  font-size: 0.85rem;
+  color: var(--charcoal);
+  cursor: pointer;
+}
+.scale-group {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.scale-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.scale-item .form-check-input {
+  border-color: rgba(200,148,62,0.4);
+}
+.scale-item .form-check-input:checked {
+  background-color: var(--gold);
+  border-color: var(--gold);
+}
+.scale-item .form-check-label {
+  font-size: 0.85rem;
+  color: var(--charcoal);
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+  color: var(--white) !important;
+  border: none;
+  padding: 14px 34px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+}
+.btn-gold::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.btn-gold:hover::before { opacity: 1; }
+.btn-gold span, .btn-gold i { position: relative; z-index: 1; }
+
+.btn-outline-gold {
+  background: transparent;
+  color: var(--gold) !important;
+  border: 1px solid rgba(200,148,62,0.4);
+  padding: 14px 34px;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn-outline-gold:hover {
+  background: rgba(200,148,62,0.1);
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.form-actions {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--navy-dark);
+  border-top: 1px solid rgba(200,148,62,0.06);
+  padding: 56px 0 24px;
+}
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+.footer-tagline {
+  font-size: 0.75rem;
+  color: var(--slate);
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+.footer a {
+  color: var(--slate);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer a:hover { color: var(--gold); }
+.footer h6 {
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 0.65rem;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.footer-links { list-style: none; padding: 0; }
+.footer-links li { margin-bottom: 10px; }
+.footer-links a {
+  font-size: 0.82rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-links a i { font-size: 0.8rem; }
+.footer-social {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.footer-social a {
+  width: 38px;
+  height: 38px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--slate);
+  transition: var(--transition);
+  font-size: 0.95rem;
+}
+.footer-social a:hover {
+  background: var(--gold);
+  color: var(--navy);
+  border-color: var(--gold);
+}
+.footer-bottom {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.25);
+  text-align: center;
+}
+.footer-disclaimer {
+  margin-top: 16px;
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.2);
+  line-height: 1.6;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ===== FLOATING WHATSAPP ===== */
+.float-whatsapp {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  width: 56px;
+  height: 56px;
+  background: #25D366;
+  color: var(--white) !important;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  text-decoration: none;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.3);
+  transition: var(--transition);
+}
+.float-whatsapp:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 30px rgba(37,211,102,0.4);
+  color: var(--white) !important;
+}
+
+/* ===== BACK TO TOP ===== */
+.back-to-top {
+  position: fixed;
+  bottom: 90px;
+  right: 24px;
+  z-index: 999;
+  width: 44px;
+  height: 44px;
+  background: var(--navy);
+  color: var(--gold) !important;
+  border: 1px solid rgba(200,148,62,0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  transform: translateY(20px);
+}
+.back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.back-to-top:hover {
+  background: var(--gold);
+  color: var(--navy) !important;
+  border-color: var(--gold);
+}
+
+/* ===== LANGUAGE ===== */
+[data-lang] { display: none; }
+[data-lang].active { display: block; }
+.inline-lang { display: none; }
+.inline-lang.active { display: inline; }
+
+/* ===== COOKIE ===== */
+.cookie-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 99999;
+  background: rgba(22,43,60,0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--slate);
+  padding: 14px 24px;
+  font-size: 0.8rem;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(200,148,62,0.06);
+}
+.cookie-bar.show { display: flex; }
+.cookie-bar .btn-cookie {
+  background: var(--gold);
+  color: var(--white);
+  border: none;
+  padding: 7px 22px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  font-weight: 600;
+  transition: var(--transition);
+  font-family: 'Inter', sans-serif;
+}
+.cookie-bar .btn-cookie:hover { background: var(--gold-light); color: var(--navy); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 991px) {
+  .test-hero h1 { font-size: 2rem; }
+  .navbar-brand .logo-img { height: 56px; }
+  .nav-link::after { display: none; }
+}
+@media (max-width: 767px) {
+  .test-hero { padding: 80px 0 40px; }
+  .test-hero h1 { font-size: 1.7rem; }
+  .test-form-card { padding: 24px; }
+  .test-form-card h3 { font-size: 1.1rem; }
+  .test-form-card .section-desc { padding-left: 0; }
+  .test-section { padding: 40px 0 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- COOKIE -->
+<div class="cookie-bar" id="cookieBar">
+  <span data-lang="es">Utilizamos cookies para mejorar su experiencia en el sitio.</span>
+  <span data-lang="en">We use cookies to enhance your browsing experience.</span>
+  <button class="btn-cookie" onclick="acceptCookies()">OK</button>
+</div>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/573001234567" class="float-whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <i class="bi bi-whatsapp"></i>
+</a>
+
+<!-- BACK TO TOP -->
+<a href="#" class="back-to-top" id="backToTop" aria-label="Back to top">
+  <i class="bi bi-chevron-up"></i>
+</a>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center flex-wrap" style="gap:4px;">
+      <a href="tel:+573001234567"><i class="bi bi-telephone"></i> <span>+57 300 123 4567</span></a>
+      <span class="divider"></span>
+      <a href="mailto:contacto@jempglobal.com"><i class="bi bi-envelope"></i> <span>contacto@jempglobal.com</span></a>
+    </div>
+    <div class="d-flex align-items-center gap-2">
+      <button class="lang-btn active" onclick="switchLang('es')" id="langEs">ES</button>
+      <button class="lang-btn" onclick="switchLang('en')" id="langEn">EN</button>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <img src="img/logonavbar-transparente.png" alt="JEMP GLOBAL" class="logo-img" onerror="this.style.display='none'">
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon" style="filter:invert(1)"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="index.html#hero">
+          <span data-lang="es" class="inline-lang active">Inicio</span><span data-lang="en" class="inline-lang">Home</span>
+        </a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#services">
+          <span data-lang="es" class="inline-lang active">Servicios</span><span data-lang="en" class="inline-lang">Services</span>
+        </a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#process">
+          <span data-lang="es" class="inline-lang active">Metodología</span><span data-lang="en" class="inline-lang">Methodology</span>
+        </a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#about">
+          <span data-lang="es" class="inline-lang active">Nosotros</span><span data-lang="en" class="inline-lang">About</span>
+        </a></li>
+        <li class="nav-item"><a class="nav-link" href="index.html#contact">
+          <span data-lang="es" class="inline-lang active">Contacto</span><span data-lang="en" class="inline-lang">Contact</span>
+        </a></li>
+        <li class="nav-item ms-lg-2"><a class="nav-link nav-cta" href="index.html#contact">
+          <i class="bi bi-whatsapp"></i>
+          <span data-lang="es" class="inline-lang active">Hablar con un asesor</span><span data-lang="en" class="inline-lang">Talk to an advisor</span>
+        </a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- TEST HERO -->
+<section class="test-hero">
+  <div class="test-hero-content container">
+    <h1 class="animate fadeInUp">
+      <span data-lang="es" class="inline-lang active">Test <span class="highlight">Patrimonial</span></span>
+      <span data-lang="en" class="inline-lang">Wealth <span class="highlight">Assessment</span></span>
+    </h1>
+    <p class="animate fadeInUp delay-1">
+      <span data-lang="es" class="inline-lang active">Conozca mejor su situación patrimonial y descubra dónde puede existir una oportunidad de mejora. Responda unas preguntas sobre su patrimonio, activos, ingresos, experiencia y objetivos. Al finalizar, recibirá una orientación inicial sobre las áreas en las que JEMP GLOBAL podría acompañarle.</span>
+      <span data-lang="en" class="inline-lang">Get to know your wealth situation better and discover where there may be room for improvement. Answer a few questions about your wealth, assets, income, experience and objectives. At the end, you will receive initial guidance on the areas in which JEMP GLOBAL could support you.</span>
+    </p>
+  </div>
+</section>
+
+<!-- TEST FORM -->
+<section class="test-section">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+
+        <!-- Disclaimer -->
+        <div class="test-disclaimer">
+          <i class="bi bi-info-circle" style="color:var(--gold);"></i>
+          <span data-lang="es" class="inline-lang active"> <strong>Aviso:</strong> Este diagnóstico es de carácter informativo y orientativo. No constituye asesoría financiera personalizada, recomendación de inversión, oferta de productos financieros ni garantía de resultados. Su finalidad es identificar necesidades patrimoniales y áreas en las que JEMP GLOBAL podría brindar acompañamiento.</span>
+          <span data-lang="en" class="inline-lang"> <strong>Notice:</strong> This assessment is for informational and guidance purposes only. It does not constitute personalized financial advice, investment recommendation, offer of financial products or guarantee of results. Its purpose is to identify wealth needs and areas in which JEMP GLOBAL could provide support.</span>
+        </div>
+
+        <!-- Consent -->
+        <div class="test-consent">
+          <h4>
+            <span data-lang="es" class="inline-lang active">Consentimiento y tratamiento de datos</span>
+            <span data-lang="en" class="inline-lang">Consent and data processing</span>
+          </h4>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="consent1">
+            <label class="form-check-label" for="consent1">
+              <span data-lang="es" class="inline-lang active">He leído y acepto el tratamiento de mis datos personales para la realización del Test Patrimonial, elaboración y envío de mi diagnóstico, y para que JEMP GLOBAL pueda contactarme en relación con los servicios que podrían ser de mi interés.</span>
+              <span data-lang="en" class="inline-lang">I have read and accept the processing of my personal data for the completion of the Wealth Assessment, preparation and delivery of my diagnosis, and so that JEMP GLOBAL can contact me regarding services that may be of interest to me.</span>
+            </label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" id="consent2">
+            <label class="form-check-label" for="consent2">
+              <span data-lang="es" class="inline-lang active">Acepto recibir información y ser contactado por JEMP GLOBAL sobre sus servicios y soluciones relacionadas con mi diagnóstico.</span>
+              <span data-lang="en" class="inline-lang">I agree to receive information and be contacted by JEMP GLOBAL about its services and solutions related to my diagnosis.</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form action="mailto:contacto@jempglobal.com" method="post" enctype="text/plain" id="testForm">
+
+          <!-- Section 1: Datos personales -->
+          <div class="test-form-card">
+            <h3>
+              <span class="section-num">1</span>
+              <span data-lang="es" class="inline-lang active">Datos personales</span>
+              <span data-lang="en" class="inline-lang">Personal information</span>
+            </h3>
+            <p class="section-desc">
+              <span data-lang="es" class="inline-lang active">Información básica para personalizar su diagnóstico.</span>
+              <span data-lang="en" class="inline-lang">Basic information to personalize your assessment.</span>
+            </p>
+
+            <div class="row">
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="q1a">
+                    <span data-lang="es" class="inline-lang active">Nombre y apellido <span class="required">*</span></span>
+                    <span data-lang="en" class="inline-lang">Full name <span class="required">*</span></span>
+                  </label>
+                  <input type="text" class="form-control" id="q1a" name="Nombre" required>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="q1b">
+                    <span data-lang="es" class="inline-lang active">Correo electrónico <span class="required">*</span></span>
+                    <span data-lang="en" class="inline-lang">Email <span class="required">*</span></span>
+                  </label>
+                  <input type="email" class="form-control" id="q1b" name="Email" required>
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="q1c">
+                    <span data-lang="es" class="inline-lang active">Edad</span>
+                    <span data-lang="en" class="inline-lang">Age</span>
+                  </label>
+                  <input type="number" class="form-control" id="q1c" name="Edad" min="18" max="120">
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="q1d">
+                    <span data-lang="es" class="inline-lang active">País de residencia</span>
+                    <span data-lang="en" class="inline-lang">Country of residence</span>
+                  </label>
+                  <input type="text" class="form-control" id="q1d" name="Pais">
+                </div>
+              </div>
+              <div class="col-md-4">
+                <div class="form-group">
+                  <label for="q1e">
+                    <span data-lang="es" class="inline-lang active">Ciudad de residencia</span>
+                    <span data-lang="en" class="inline-lang">City of residence</span>
+                  </label>
+                  <input type="text" class="form-control" id="q1e" name="Ciudad">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="q1f">
+                    <span data-lang="es" class="inline-lang active">Nacionalidad</span>
+                    <span data-lang="en" class="inline-lang">Nationality</span>
+                  </label>
+                  <input type="text" class="form-control" id="q1f" name="Nacionalidad">
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="form-group">
+                  <label for="q1g">
+                    <span data-lang="es" class="inline-lang active">Profesión, actividad u oficio</span>
+                    <span data-lang="en" class="inline-lang">Profession, activity or occupation</span>
+                  </label>
+                  <input type="text" class="form-control" id="q1g" name="Profesion">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 2: Situación actual -->
+          <div class="test-form-card">
+            <h3>
+              <span class="section-num">2</span>
+              <span data-lang="es" class="inline-lang active">Situación actual</span>
+              <span data-lang="en" class="inline-lang">Current situation</span>
+            </h3>
+            <p class="section-desc">
+              <span data-lang="es" class="inline-lang active">Conozcamos su perfil y relación con empresas o negocios.</span>
+              <span data-lang="en" class="inline-lang">Let's learn about your profile and relationship with companies or businesses.</span>
+            </p>
+
+            <!-- B -->
+            <div class="form-group">
+              <label>
+                <span data-lang="es" class="inline-lang active">B. ¿Cuál describe mejor su situación actual?</span>
+                <span data-lang="en" class="inline-lang">B. Which best describes your current situation?</span>
+              </label>
+              <div class="radio-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Situacion" id="q2b1" value="Empleado">
+                  <label class="form-check-label" for="q2b1">
+                    <span data-lang="es" class="inline-lang active">Empleado</span><span data-lang="en" class="inline-lang">Employee</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Situacion" id="q2b2" value="Empresario">
+                  <label class="form-check-label" for="q2b2">
+                    <span data-lang="es" class="inline-lang active">Empresario</span><span data-lang="en" class="inline-lang">Business owner</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Situacion" id="q2b3" value="Emprendedor">
+                  <label class="form-check-label" for="q2b3">
+                    <span data-lang="es" class="inline-lang active">Emprendedor</span><span data-lang="en" class="inline-lang">Entrepreneur</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Situacion" id="q2b4" value="Profesional independiente">
+                  <label class="form-check-label" for="q2b4">
+                    <span data-lang="es" class="inline-lang active">Profesional independiente</span><span data-lang="en" class="inline-lang">Independent professional</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Situacion" id="q2b5" value="Inversionista">
+                  <label class="form-check-label" for="q2b5">
+                    <span data-lang="es" class="inline-lang active">Inversionista</span><span data-lang="en" class="inline-lang">Investor</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Situacion" id="q2b6" value="Jubilado">
+                  <label class="form-check-label" for="q2b6">
+                    <span data-lang="es" class="inline-lang active">Jubilado</span><span data-lang="en" class="inline-lang">Retired</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Situacion" id="q2b7" value="Otro">
+                  <label class="form-check-label" for="q2b7">
+                    <span data-lang="es" class="inline-lang active">Otro</span><span data-lang="en" class="inline-lang">Other</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- C -->
+            <div class="form-group">
+              <label>
+                <span data-lang="es" class="inline-lang active">C. ¿Cuál es su relación actual con una empresa o negocio?</span>
+                <span data-lang="en" class="inline-lang">C. What is your current relationship with a company or business?</span>
+              </label>
+              <div class="radio-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="RelacionEmpresa" id="q2c1" value="No tengo empresa ni negocio">
+                  <label class="form-check-label" for="q2c1">
+                    <span data-lang="es" class="inline-lang active">No tengo empresa ni negocio</span><span data-lang="en" class="inline-lang">I don't have a company or business</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="RelacionEmpresa" id="q2c2" value="Tengo un emprendimiento en desarrollo">
+                  <label class="form-check-label" for="q2c2">
+                    <span data-lang="es" class="inline-lang active">Tengo un emprendimiento en desarrollo</span><span data-lang="en" class="inline-lang">I have a developing venture</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="RelacionEmpresa" id="q2c3" value="Soy propietario de un negocio">
+                  <label class="form-check-label" for="q2c3">
+                    <span data-lang="es" class="inline-lang active">Soy propietario de un negocio</span><span data-lang="en" class="inline-lang">I own a business</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="RelacionEmpresa" id="q2c4" value="Soy socio de una empresa">
+                  <label class="form-check-label" for="q2c4">
+                    <span data-lang="es" class="inline-lang active">Soy socio de una empresa</span><span data-lang="en" class="inline-lang">I am a partner in a company</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="RelacionEmpresa" id="q2c5" value="Soy administrador o directivo de una empresa">
+                  <label class="form-check-label" for="q2c5">
+                    <span data-lang="es" class="inline-lang active">Soy administrador o directivo de una empresa</span><span data-lang="en" class="inline-lang">I am a manager or executive of a company</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Situación patrimonial -->
+          <div class="test-form-card">
+            <h3>
+              <span class="section-num">3</span>
+              <span data-lang="es" class="inline-lang active">Situación patrimonial</span>
+              <span data-lang="en" class="inline-lang">Wealth situation</span>
+            </h3>
+            <p class="section-desc">
+              <span data-lang="es" class="inline-lang active">Identifiquemos sus activos, obligaciones y nivel de organización.</span>
+              <span data-lang="en" class="inline-lang">Let's identify your assets, liabilities and level of organization.</span>
+            </p>
+
+            <!-- D -->
+            <div class="form-group">
+              <label>
+                <span data-lang="es" class="inline-lang active">D. ¿Qué tipos de activos posee actualmente?</span>
+                <span data-lang="en" class="inline-lang">D. What types of assets do you currently own?</span>
+              </label>
+              <div class="checkbox-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q3d1" name="Activos" value="Bienes raices">
+                  <label class="form-check-label" for="q3d1">
+                    <span data-lang="es" class="inline-lang active">Bienes raíces</span><span data-lang="en" class="inline-lang">Real estate</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q3d2" name="Activos" value="Negocios o participacion en empresas">
+                  <label class="form-check-label" for="q3d2">
+                    <span data-lang="es" class="inline-lang active">Negocios o participación en empresas</span><span data-lang="en" class="inline-lang">Businesses or equity in companies</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q3d3" name="Activos" value="Acciones / ETFs">
+                  <label class="form-check-label" for="q3d3">
+                    <span data-lang="es" class="inline-lang active">Acciones / ETFs</span><span data-lang="en" class="inline-lang">Stocks / ETFs</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q3d4" name="Activos" value="Bonos / renta fija">
+                  <label class="form-check-label" for="q3d4">
+                    <span data-lang="es" class="inline-lang active">Bonos / renta fija</span><span data-lang="en" class="inline-lang">Bonds / fixed income</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q3d5" name="Activos" value="Fondos de inversion">
+                  <label class="form-check-label" for="q3d5">
+                    <span data-lang="es" class="inline-lang active">Fondos de inversión</span><span data-lang="en" class="inline-lang">Investment funds</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q3d6" name="Activos" value="Criptoactivos">
+                  <label class="form-check-label" for="q3d6">
+                    <span data-lang="es" class="inline-lang active">Criptoactivos</span><span data-lang="en" class="inline-lang">Crypto assets</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q3d7" name="Activos" value="Franquicias">
+                  <label class="form-check-label" for="q3d7">
+                    <span data-lang="es" class="inline-lang active">Franquicias</span><span data-lang="en" class="inline-lang">Franchises</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q3d8" name="Activos" value="Vehiculos u otros activos productivos">
+                  <label class="form-check-label" for="q3d8">
+                    <span data-lang="es" class="inline-lang active">Vehículos u otros activos productivos</span><span data-lang="en" class="inline-lang">Vehicles or other productive assets</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q3d9" name="Activos" value="Ahorros / efectivo">
+                  <label class="form-check-label" for="q3d9">
+                    <span data-lang="es" class="inline-lang active">Ahorros / efectivo</span><span data-lang="en" class="inline-lang">Savings / cash</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q3d10" name="Activos" value="Otros">
+                  <label class="form-check-label" for="q3d10">
+                    <span data-lang="es" class="inline-lang active">Otros</span><span data-lang="en" class="inline-lang">Others</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q3d11" name="Activos" value="Actualmente no poseo activos relevantes">
+                  <label class="form-check-label" for="q3d11">
+                    <span data-lang="es" class="inline-lang active">Actualmente no poseo activos relevantes</span><span data-lang="en" class="inline-lang">I currently do not own relevant assets</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- E -->
+            <div class="form-group">
+              <label>
+                <span data-lang="es" class="inline-lang active">E. ¿Cuál estima que es el valor aproximado de su patrimonio total?</span>
+                <span data-lang="en" class="inline-lang">E. What do you estimate is the approximate value of your total wealth?</span>
+              </label>
+              <p style="font-size:0.78rem;color:var(--slate);margin-bottom:8px;">
+                <span data-lang="es" class="inline-lang active">No necesitamos conocer una cifra exacta. Seleccione el rango que más se aproxime.</span>
+                <span data-lang="en" class="inline-lang">We don't need an exact figure. Select the closest range.</span>
+              </p>
+              <div class="radio-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="PatrimonioValor" id="q3e1" value="Menos de USD 10.000">
+                  <label class="form-check-label" for="q3e1">
+                    <span data-lang="es" class="inline-lang active">Menos de 4 cifras — menos de USD 10.000</span><span data-lang="en" class="inline-lang">Less than 4 digits — under USD 10,000</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="PatrimonioValor" id="q3e2" value="USD 10.000 a 99.999">
+                  <label class="form-check-label" for="q3e2">
+                    <span data-lang="es" class="inline-lang active">4 cifras — USD 10.000 a 99.999</span><span data-lang="en" class="inline-lang">4 digits — USD 10,000 to 99,999</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="PatrimonioValor" id="q3e3" value="USD 100.000 a 999.999">
+                  <label class="form-check-label" for="q3e3">
+                    <span data-lang="es" class="inline-lang active">5 cifras — USD 100.000 a 999.999</span><span data-lang="en" class="inline-lang">5 digits — USD 100,000 to 999,999</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="PatrimonioValor" id="q3e4" value="USD 1.000.000 a 9.999.999">
+                  <label class="form-check-label" for="q3e4">
+                    <span data-lang="es" class="inline-lang active">6 cifras — USD 1.000.000 a 9.999.999</span><span data-lang="en" class="inline-lang">6 digits — USD 1,000,000 to 9,999,999</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="PatrimonioValor" id="q3e5" value="USD 10.000.000+">
+                  <label class="form-check-label" for="q3e5">
+                    <span data-lang="es" class="inline-lang active">7 cifras o más — USD 10.000.000+</span><span data-lang="en" class="inline-lang">7 digits or more — USD 10,000,000+</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="PatrimonioValor" id="q3e6" value="No conozco actualmente el valor de mi patrimonio">
+                  <label class="form-check-label" for="q3e6">
+                    <span data-lang="es" class="inline-lang active">No conozco actualmente el valor de mi patrimonio</span><span data-lang="en" class="inline-lang">I currently don't know the value of my wealth</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- F -->
+            <div class="form-group">
+              <label>
+                <span data-lang="es" class="inline-lang active">F. ¿Tiene actualmente obligaciones o deudas?</span>
+                <span data-lang="en" class="inline-lang">F. Do you currently have obligations or debts?</span>
+              </label>
+              <div class="radio-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Deudas" id="q3f1" value="No">
+                  <label class="form-check-label" for="q3f1">
+                    <span data-lang="es" class="inline-lang active">No</span><span data-lang="en" class="inline-lang">No</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Deudas" id="q3f2" value="Si, personales">
+                  <label class="form-check-label" for="q3f2">
+                    <span data-lang="es" class="inline-lang active">Sí, personales</span><span data-lang="en" class="inline-lang">Yes, personal</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Deudas" id="q3f3" value="Si, empresariales">
+                  <label class="form-check-label" for="q3f3">
+                    <span data-lang="es" class="inline-lang active">Sí, empresariales</span><span data-lang="en" class="inline-lang">Yes, business</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Deudas" id="q3f4" value="Si, hipotecarias">
+                  <label class="form-check-label" for="q3f4">
+                    <span data-lang="es" class="inline-lang active">Sí, hipotecarias</span><span data-lang="en" class="inline-lang">Yes, mortgage</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Deudas" id="q3f5" value="Si, varias de las anteriores">
+                  <label class="form-check-label" for="q3f5">
+                    <span data-lang="es" class="inline-lang active">Sí, varias de las anteriores</span><span data-lang="en" class="inline-lang">Yes, several of the above</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Deudas" id="q3f6" value="Prefiero no indicarlo">
+                  <label class="form-check-label" for="q3f6">
+                    <span data-lang="es" class="inline-lang active">Prefiero no indicarlo</span><span data-lang="en" class="inline-lang">Prefer not to say</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- G -->
+            <div class="form-group">
+              <label>
+                <span data-lang="es" class="inline-lang active">G. ¿Cómo describiría actualmente la organización de su patrimonio?</span>
+                <span data-lang="en" class="inline-lang">G. How would you currently describe the organization of your wealth?</span>
+              </label>
+              <div class="radio-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Organizacion" id="q3g1" value="Muy organizada">
+                  <label class="form-check-label" for="q3g1">
+                    <span data-lang="es" class="inline-lang active">Muy organizada</span><span data-lang="en" class="inline-lang">Very organized</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Organizacion" id="q3g2" value="Organizada">
+                  <label class="form-check-label" for="q3g2">
+                    <span data-lang="es" class="inline-lang active">Organizada</span><span data-lang="en" class="inline-lang">Organized</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Organizacion" id="q3g3" value="Parcialmente organizada">
+                  <label class="form-check-label" for="q3g3">
+                    <span data-lang="es" class="inline-lang active">Parcialmente organizada</span><span data-lang="en" class="inline-lang">Partially organized</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Organizacion" id="q3g4" value="Poco organizada">
+                  <label class="form-check-label" for="q3g4">
+                    <span data-lang="es" class="inline-lang active">Poco organizada</span><span data-lang="en" class="inline-lang">Poorly organized</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Organizacion" id="q3g5" value="No tengo una estructura patrimonial definida">
+                  <label class="form-check-label" for="q3g5">
+                    <span data-lang="es" class="inline-lang active">No tengo una estructura patrimonial definida</span><span data-lang="en" class="inline-lang">I don't have a defined wealth structure</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Organizacion" id="q3g6" value="No conozco suficientemente mi situacion patrimonial">
+                  <label class="form-check-label" for="q3g6">
+                    <span data-lang="es" class="inline-lang active">No conozco suficientemente mi situación patrimonial</span><span data-lang="en" class="inline-lang">I don't know my wealth situation well enough</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 4: Ingresos y capacidad financiera -->
+          <div class="test-form-card">
+            <h3>
+              <span class="section-num">4</span>
+              <span data-lang="es" class="inline-lang active">Ingresos y capacidad financiera</span>
+              <span data-lang="en" class="inline-lang">Income and financial capacity</span>
+            </h3>
+            <p class="section-desc">
+              <span data-lang="es" class="inline-lang active">Analicemos sus fuentes de ingresos y capacidad de ahorro.</span>
+              <span data-lang="en" class="inline-lang">Let's analyze your income sources and savings capacity.</span>
+            </p>
+
+            <!-- H -->
+            <div class="form-group">
+              <label>
+                <span data-lang="es" class="inline-lang active">H. ¿Cuál es su principal fuente de ingresos?</span>
+                <span data-lang="en" class="inline-lang">H. What is your main source of income?</span>
+              </label>
+              <div class="radio-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="FuenteIngresos" id="q4h1" value="Salario">
+                  <label class="form-check-label" for="q4h1">
+                    <span data-lang="es" class="inline-lang active">Salario</span><span data-lang="en" class="inline-lang">Salary</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="FuenteIngresos" id="q4h2" value="Negocio propio">
+                  <label class="form-check-label" for="q4h2">
+                    <span data-lang="es" class="inline-lang active">Negocio propio</span><span data-lang="en" class="inline-lang">Own business</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="FuenteIngresos" id="q4h3" value="Actividad profesional">
+                  <label class="form-check-label" for="q4h3">
+                    <span data-lang="es" class="inline-lang active">Actividad profesional</span><span data-lang="en" class="inline-lang">Professional activity</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="FuenteIngresos" id="q4h4" value="Rentas / alquileres">
+                  <label class="form-check-label" for="q4h4">
+                    <span data-lang="es" class="inline-lang active">Rentas / alquileres</span><span data-lang="en" class="inline-lang">Rentals / leases</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="FuenteIngresos" id="q4h5" value="Inversiones">
+                  <label class="form-check-label" for="q4h5">
+                    <span data-lang="es" class="inline-lang active">Inversiones</span><span data-lang="en" class="inline-lang">Investments</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="FuenteIngresos" id="q4h6" value="Combinacion de varias fuentes">
+                  <label class="form-check-label" for="q4h6">
+                    <span data-lang="es" class="inline-lang active">Combinación de varias fuentes</span><span data-lang="en" class="inline-lang">Combination of several sources</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="FuenteIngresos" id="q4h7" value="Otro">
+                  <label class="form-check-label" for="q4h7">
+                    <span data-lang="es" class="inline-lang active">Otro</span><span data-lang="en" class="inline-lang">Other</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- I -->
+            <div class="form-group">
+              <label>
+                <span data-lang="es" class="inline-lang active">I. ¿Cómo son principalmente sus ingresos?</span>
+                <span data-lang="en" class="inline-lang">I. How are your income primarily characterized?</span>
+              </label>
+              <div class="radio-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="TipoIngresos" id="q4i1" value="Fijos">
+                  <label class="form-check-label" for="q4i1">
+                    <span data-lang="es" class="inline-lang active">Fijos</span><span data-lang="en" class="inline-lang">Fixed</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="TipoIngresos" id="q4i2" value="Variables">
+                  <label class="form-check-label" for="q4i2">
+                    <span data-lang="es" class="inline-lang active">Variables</span><span data-lang="en" class="inline-lang">Variable</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="TipoIngresos" id="q4i3" value="Mixtos">
+                  <label class="form-check-label" for="q4i3">
+                    <span data-lang="es" class="inline-lang active">Mixtos</span><span data-lang="en" class="inline-lang">Mixed</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="TipoIngresos" id="q4i4" value="Actualmente no tengo ingresos recurrentes">
+                  <label class="form-check-label" for="q4i4">
+                    <span data-lang="es" class="inline-lang active">Actualmente no tengo ingresos recurrentes</span><span data-lang="en" class="inline-lang">I currently have no recurring income</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- J -->
+            <div class="form-group">
+              <label>
+                <span data-lang="es" class="inline-lang active">J. ¿Tiene actualmente capacidad de ahorro o generación de excedentes?</span>
+                <span data-lang="en" class="inline-lang">J. Do you currently have savings capacity or surplus generation?</span>
+              </label>
+              <div class="radio-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Ahorro" id="q4j1" value="No tengo excedentes actualmente">
+                  <label class="form-check-label" for="q4j1">
+                    <span data-lang="es" class="inline-lang active">No tengo excedentes actualmente</span><span data-lang="en" class="inline-lang">I currently have no surplus</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Ahorro" id="q4j2" value="Menos del 10% de mis ingresos">
+                  <label class="form-check-label" for="q4j2">
+                    <span data-lang="es" class="inline-lang active">Menos del 10% de mis ingresos</span><span data-lang="en" class="inline-lang">Less than 10% of my income</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Ahorro" id="q4j3" value="Entre 10% y 20%">
+                  <label class="form-check-label" for="q4j3">
+                    <span data-lang="es" class="inline-lang active">Entre 10% y 20%</span><span data-lang="en" class="inline-lang">Between 10% and 20%</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Ahorro" id="q4j4" value="Entre 20% y 40%">
+                  <label class="form-check-label" for="q4j4">
+                    <span data-lang="es" class="inline-lang active">Entre 20% y 40%</span><span data-lang="en" class="inline-lang">Between 20% and 40%</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Ahorro" id="q4j5" value="Mas del 40%">
+                  <label class="form-check-label" for="q4j5">
+                    <span data-lang="es" class="inline-lang active">Más del 40%</span><span data-lang="en" class="inline-lang">More than 40%</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="Ahorro" id="q4j6" value="No lo tengo calculado">
+                  <label class="form-check-label" for="q4j6">
+                    <span data-lang="es" class="inline-lang active">No lo tengo calculado</span><span data-lang="en" class="inline-lang">I haven't calculated it</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- K -->
+            <div class="form-group">
+              <label>
+                <span data-lang="es" class="inline-lang active">K. ¿Qué le gustaría mejorar principalmente en su situación actual?</span>
+                <span data-lang="en" class="inline-lang">K. What would you mainly like to improve in your current situation?</span>
+              </label>
+              <div class="checkbox-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q4k1" name="Mejorar" value="Organizar mi patrimonio">
+                  <label class="form-check-label" for="q4k1">
+                    <span data-lang="es" class="inline-lang active">Organizar mi patrimonio</span><span data-lang="en" class="inline-lang">Organize my wealth</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q4k2" name="Mejorar" value="Proteger mis activos">
+                  <label class="form-check-label" for="q4k2">
+                    <span data-lang="es" class="inline-lang active">Proteger mis activos</span><span data-lang="en" class="inline-lang">Protect my assets</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q4k3" name="Mejorar" value="Generar mayores flujos">
+                  <label class="form-check-label" for="q4k3">
+                    <span data-lang="es" class="inline-lang active">Generar mayores flujos</span><span data-lang="en" class="inline-lang">Generate higher cash flows</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q4k4" name="Mejorar" value="Hacer crecer mi patrimonio">
+                  <label class="form-check-label" for="q4k4">
+                    <span data-lang="es" class="inline-lang active">Hacer crecer mi patrimonio</span><span data-lang="en" class="inline-lang">Grow my wealth</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q4k5" name="Mejorar" value="Diversificar">
+                  <label class="form-check-label" for="q4k5">
+                    <span data-lang="es" class="inline-lang active">Diversificar</span><span data-lang="en" class="inline-lang">Diversify</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q4k6" name="Mejorar" value="Desarrollar un negocio">
+                  <label class="form-check-label" for="q4k6">
+                    <span data-lang="es" class="inline-lang active">Desarrollar un negocio</span><span data-lang="en" class="inline-lang">Develop a business</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q4k7" name="Mejorar" value="Explorar oportunidades de inversion">
+                  <label class="form-check-label" for="q4k7">
+                    <span data-lang="es" class="inline-lang active">Explorar oportunidades de inversión</span><span data-lang="en" class="inline-lang">Explore investment opportunities</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q4k8" name="Mejorar" value="Preparar un patrimonio para mi familia">
+                  <label class="form-check-label" for="q4k8">
+                    <span data-lang="es" class="inline-lang active">Preparar un patrimonio para mi familia</span><span data-lang="en" class="inline-lang">Prepare wealth for my family</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q4k9" name="Mejorar" value="Alcanzar mayor independencia financiera">
+                  <label class="form-check-label" for="q4k9">
+                    <span data-lang="es" class="inline-lang active">Alcanzar mayor independencia financiera</span><span data-lang="en" class="inline-lang">Achieve greater financial independence</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q4k10" name="Mejorar" value="Varias de las anteriores">
+                  <label class="form-check-label" for="q4k10">
+                    <span data-lang="es" class="inline-lang active">Varias de las anteriores</span><span data-lang="en" class="inline-lang">Several of the above</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 5: Conocimiento y experiencia -->
+          <div class="test-form-card">
+            <h3>
+              <span class="section-num">5</span>
+              <span data-lang="es" class="inline-lang active">Conocimiento y experiencia</span>
+              <span data-lang="en" class="inline-lang">Knowledge and experience</span>
+            </h3>
+            <p class="section-desc">
+              <span data-lang="es" class="inline-lang active">Evaluemos su nivel de conocimiento y experiencia en inversiones.</span>
+              <span data-lang="en" class="inline-lang">Let's assess your level of knowledge and experience in investments.</span>
+            </p>
+
+            <!-- L -->
+            <div class="form-group">
+              <label>
+                <span data-lang="es" class="inline-lang active">L. ¿Cuál considera que es su nivel de conocimiento sobre inversiones?</span>
+                <span data-lang="en" class="inline-lang">L. What do you consider your level of investment knowledge to be?</span>
+              </label>
+              <div class="radio-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="NivelConocimiento" id="q5l1" value="Basico">
+                  <label class="form-check-label" for="q5l1">
+                    <span data-lang="es" class="inline-lang active">Básico</span><span data-lang="en" class="inline-lang">Basic</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="NivelConocimiento" id="q5l2" value="Intermedio">
+                  <label class="form-check-label" for="q5l2">
+                    <span data-lang="es" class="inline-lang active">Intermedio</span><span data-lang="en" class="inline-lang">Intermediate</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="NivelConocimiento" id="q5l3" value="Avanzado">
+                  <label class="form-check-label" for="q5l3">
+                    <span data-lang="es" class="inline-lang active">Avanzado</span><span data-lang="en" class="inline-lang">Advanced</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="NivelConocimiento" id="q5l4" value="Profesional">
+                  <label class="form-check-label" for="q5l4">
+                    <span data-lang="es" class="inline-lang active">Profesional</span><span data-lang="en" class="inline-lang">Professional</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="NivelConocimiento" id="q5l5" value="No tengo conocimientos sobre inversiones">
+                  <label class="form-check-label" for="q5l5">
+                    <span data-lang="es" class="inline-lang active">No tengo conocimientos sobre inversiones</span><span data-lang="en" class="inline-lang">I have no investment knowledge</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- M -->
+            <div class="form-group">
+              <label>
+                <span data-lang="es" class="inline-lang active">M. ¿En cuáles de estos mercados o vehículos tiene experiencia?</span>
+                <span data-lang="en" class="inline-lang">M. In which of these markets or vehicles do you have experience?</span>
+              </label>
+              <div class="checkbox-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q5m1" name="Experiencia" value="Bienes raices">
+                  <label class="form-check-label" for="q5m1">
+                    <span data-lang="es" class="inline-lang active">Bienes raíces</span><span data-lang="en" class="inline-lang">Real estate</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q5m2" name="Experiencia" value="Acciones / ETFs">
+                  <label class="form-check-label" for="q5m2">
+                    <span data-lang="es" class="inline-lang active">Acciones / ETFs</span><span data-lang="en" class="inline-lang">Stocks / ETFs</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q5m3" name="Experiencia" value="Bonos / renta fija">
+                  <label class="form-check-label" for="q5m3">
+                    <span data-lang="es" class="inline-lang active">Bonos / renta fija</span><span data-lang="en" class="inline-lang">Bonds / fixed income</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q5m4" name="Experiencia" value="Fondos de inversion">
+                  <label class="form-check-label" for="q5m4">
+                    <span data-lang="es" class="inline-lang active">Fondos de inversión</span><span data-lang="en" class="inline-lang">Investment funds</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q5m5" name="Experiencia" value="Mercados internacionales">
+                  <label class="form-check-label" for="q5m5">
+                    <span data-lang="es" class="inline-lang active">Mercados internacionales</span><span data-lang="en" class="inline-lang">International markets</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q5m6" name="Experiencia" value="Criptoactivos">
+                  <label class="form-check-label" for="q5m6">
+                    <span data-lang="es" class="inline-lang active">Criptoactivos</span><span data-lang="en" class="inline-lang">Crypto assets</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q5m7" name="Experiencia" value="Franquicias">
+                  <label class="form-check-label" for="q5m7">
+                    <span data-lang="es" class="inline-lang active">Franquicias</span><span data-lang="en" class="inline-lang">Franchises</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q5m8" name="Experiencia" value="Negocios privados">
+                  <label class="form-check-label" for="q5m8">
+                    <span data-lang="es" class="inline-lang active">Negocios privados</span><span data-lang="en" class="inline-lang">Private businesses</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="q5m9" name="Experiencia" value="Ninguno">
+                  <label class="form-check-label" for="q5m9">
+                    <span data-lang="es" class="inline-lang active">Ninguno</span><span data-lang="en" class="inline-lang">None</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- N -->
+            <div class="form-group">
+              <label>
+                <span data-lang="es" class="inline-lang active">N. ¿Ha realizado inversiones anteriormente?</span>
+                <span data-lang="en" class="inline-lang">N. Have you made investments before?</span>
+              </label>
+              <div class="radio-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="InversionesAnteriores" id="q5n1" value="Nunca">
+                  <label class="form-check-label" for="q5n1">
+                    <span data-lang="es" class="inline-lang active">Nunca</span><span data-lang="en" class="inline-lang">Never</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="InversionesAnteriores" id="q5n2" value="Si, ocasionalmente">
+                  <label class="form-check-label" for="q5n2">
+                    <span data-lang="es" class="inline-lang active">Sí, ocasionalmente</span><span data-lang="en" class="inline-lang">Yes, occasionally</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="InversionesAnteriores" id="q5n3" value="Si, regularmente">
+                  <label class="form-check-label" for="q5n3">
+                    <span data-lang="es" class="inline-lang active">Sí, regularmente</span><span data-lang="en" class="inline-lang">Yes, regularly</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="InversionesAnteriores" id="q5n4" value="Si, actualmente tengo inversiones activas">
+                  <label class="form-check-label" for="q5n4">
+                    <span data-lang="es" class="inline-lang active">Sí, actualmente tengo inversiones activas</span><span data-lang="en" class="inline-lang">Yes, I currently have active investments</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- O -->
+            <div class="form-group">
+              <label>
+                <span data-lang="es" class="inline-lang active">O. ¿Qué tan cómodo se siente tomando decisiones relacionadas con inversión?</span>
+                <span data-lang="en" class="inline-lang">O. How comfortable do you feel making investment-related decisions?</span>
+              </label>
+              <div class="scale-group">
+                <div class="scale-item">
+                  <input class="form-check-input" type="radio" name="Comodidad" id="q5o1" value="1">
+                  <label class="form-check-label" for="q5o1">1</label>
+                </div>
+                <div class="scale-item">
+                  <input class="form-check-input" type="radio" name="Comodidad" id="q5o2" value="2">
+                  <label class="form-check-label" for="q5o2">2</label>
+                </div>
+                <div class="scale-item">
+                  <input class="form-check-input" type="radio" name="Comodidad" id="q5o3" value="3">
+                  <label class="form-check-label" for="q5o3">3</label>
+                </div>
+                <div class="scale-item">
+                  <input class="form-check-input" type="radio" name="Comodidad" id="q5o4" value="4">
+                  <label class="form-check-label" for="q5o4">4</label>
+                </div>
+                <div class="scale-item">
+                  <input class="form-check-input" type="radio" name="Comodidad" id="q5o5" value="5">
+                  <label class="form-check-label" for="q5o5">5</label>
+                </div>
+              </div>
+              <p style="font-size:0.75rem;color:var(--slate);margin-top:8px;">
+                <span data-lang="es" class="inline-lang active">1 — Necesito orientación completa &nbsp;|&nbsp; 2 — Tengo conocimientos básicos &nbsp;|&nbsp; 3 — Puedo tomar algunas decisiones &nbsp;|&nbsp; 4 — Tengo experiencia &nbsp;|&nbsp; 5 — Tengo amplia experiencia</span>
+                <span data-lang="en" class="inline-lang">1 — I need full guidance &nbsp;|&nbsp; 2 — I have basic knowledge &nbsp;|&nbsp; 3 — I can make some decisions &nbsp;|&nbsp; 4 — I have experience &nbsp;|&nbsp; 5 — I have extensive experience</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Section 6: Objetivos patrimoniales -->
+          <div class="test-form-card">
+            <h3>
+              <span class="section-num">6</span>
+              <span data-lang="es" class="inline-lang active">Objetivos patrimoniales</span>
+              <span data-lang="en" class="inline-lang">Wealth objectives</span>
+            </h3>
+            <p class="section-desc">
+              <span data-lang="es" class="inline-lang active">Identifiquemos qué área de JEMP GLOBAL le interesa principalmente.</span>
+              <span data-lang="en" class="inline-lang">Let's identify which area of JEMP GLOBAL interests you most.</span>
+            </p>
+
+            <!-- P -->
+            <div class="form-group">
+              <label>
+                <span data-lang="es" class="inline-lang active">P. ¿Qué área de JEMP GLOBAL le interesa principalmente?</span>
+                <span data-lang="en" class="inline-lang">P. Which area of JEMP GLOBAL interests you most?</span>
+              </label>
+              <div class="radio-group">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="AreaInteres" id="q6p1" value="Consejeria Patrimonial">
+                  <label class="form-check-label" for="q6p1">
+                    <span data-lang="es" class="inline-lang active">Consejería Patrimonial — organizar y estructurar mejor mi patrimonio</span>
+                    <span data-lang="en" class="inline-lang">Wealth Advisory — organize and better structure my wealth</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="AreaInteres" id="q6p2" value="Administracion de Activos Privados">
+                  <label class="form-check-label" for="q6p2">
+                    <span data-lang="es" class="inline-lang active">Administración de Activos Privados — optimizar y desarrollar activos que ya poseo</span>
+                    <span data-lang="en" class="inline-lang">Private Asset Management — optimize and develop assets I already own</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="AreaInteres" id="q6p3" value="Gestion de Negocios">
+                  <label class="form-check-label" for="q6p3">
+                    <span data-lang="es" class="inline-lang active">Gestión de Negocios — desarrollar, estructurar o mejorar un negocio</span>
+                    <span data-lang="en" class="inline-lang">Business Management — develop, structure or improve a business</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="AreaInteres" id="q6p4" value="Oportunidades de inversion">
+                  <label class="form-check-label" for="q6p4">
+                    <span data-lang="es" class="inline-lang active">Oportunidades de inversión — conocer alternativas de inversión y mercados</span>
+                    <span data-lang="en" class="inline-lang">Investment Opportunities — learn about investment alternatives and markets</span>
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="AreaInteres" id="q6p5" value="JEMP Academy">
+                  <label class="form-check-label" for="q6p5">
+                    <span data-lang="es" class="inline-lang active">JEMP Academy — formación financiera, emprendimiento</span>
+                    <span data-lang="en" class="inline-lang">JEMP Academy — financial education, entrepreneurship</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="form-actions">
+            <button type="submit" class="btn-gold">
+              <i class="bi bi-send"></i>
+              <span data-lang="es" class="inline-lang active">Enviar Test Patrimonial</span>
+              <span data-lang="en" class="inline-lang">Submit Wealth Assessment</span>
+            </button>
+            <a href="index.html" class="btn-outline-gold" style="margin-left:12px;">
+              <i class="bi bi-arrow-left"></i>
+              <span data-lang="es" class="inline-lang active">Volver al inicio</span>
+              <span data-lang="en" class="inline-lang">Back to home</span>
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand">JEMP GLOBAL</div>
+        <p class="footer-tagline">Gestión Patrimonial · Activos · Negocios</p>
+        <p style="font-size:0.82rem;color:var(--slate);line-height:1.7;max-width:300px;">
+          <span data-lang="es" class="inline-lang active">Gestión estratégica de patrimonio, activos y negocios con visión de largo plazo.</span>
+          <span data-lang="en" class="inline-lang">Strategic wealth, asset and business management with long-term vision.</span>
+        </p>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/company/jempglobal" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+      <div class="col-lg-2 col-md-4">
+        <h6>
+          <span data-lang="es" class="inline-lang active">Enlaces</span><span data-lang="en" class="inline-lang">Links</span>
+        </h6>
+        <ul class="footer-links">
+          <li><a href="index.html#hero"><span data-lang="es" class="inline-lang active">Inicio</span><span data-lang="en" class="inline-lang">Home</span></a></li>
+          <li><a href="index.html#services"><span data-lang="es" class="inline-lang active">Servicios</span><span data-lang="en" class="inline-lang">Services</span></a></li>
+          <li><a href="index.html#process"><span data-lang="es" class="inline-lang active">Metodología</span><span data-lang="en" class="inline-lang">Methodology</span></a></li>
+          <li><a href="index.html#about"><span data-lang="es" class="inline-lang active">Nosotros</span><span data-lang="en" class="inline-lang">About</span></a></li>
+          <li><a href="index.html#contact"><span data-lang="es" class="inline-lang active">Contacto</span><span data-lang="en" class="inline-lang">Contact</span></a></li>
+          <li><a href="#"><span data-lang="es" class="inline-lang active">JEMP Academy</span><span data-lang="en" class="inline-lang">JEMP Academy</span></a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-4">
+        <h6>
+          <span data-lang="es" class="inline-lang active">Contacto</span><span data-lang="en" class="inline-lang">Contact</span>
+        </h6>
+        <ul class="footer-links">
+          <li><a href="tel:+573001234567"><i class="bi bi-telephone"></i> +57 300 123 4567</a></li>
+          <li><a href="mailto:contacto@jempglobal.com"><i class="bi bi-envelope"></i> contacto@jempglobal.com</a></li>
+          <li><a href="#" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i> LinkedIn</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-3 col-md-4">
+        <h6>
+          <span data-lang="es" class="inline-lang active">Idioma</span><span data-lang="en" class="inline-lang">Language</span>
+        </h6>
+        <div class="d-flex gap-2">
+          <button class="lang-btn active" onclick="switchLang('es')" style="font-size:0.8rem;padding:4px 16px;">ES</button>
+          <button class="lang-btn" onclick="switchLang('en')" style="font-size:0.8rem;padding:4px 16px;">EN</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 JEMP GLOBAL. Todos los derechos reservados. All rights reserved.</div>
+      <div class="footer-disclaimer">
+        <span data-lang="es" class="inline-lang active">Aviso legal: La información contenida en este sitio es de carácter informativo y no constituye oferta pública, captación de fondos, administración de recursos financieros de terceros, intermediación financiera, recomendación personalizada de inversión ni garantía de rentabilidad. Los servicios de JEMP GLOBAL se prestan de acuerdo con el alcance contratado con cada cliente y conforme a la normativa aplicable.</span>
+        <span data-lang="en" class="inline-lang">Legal notice: The information on this site is for informational purposes only and does not constitute a public offering, fund raising, administration of third-party financial resources, financial intermediation, personalized investment recommendation or profitability guarantee. JEMP GLOBAL's services are provided in accordance with the scope contracted with each client and in compliance with applicable regulations.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ===== LANGUAGE ===== */
+let currentLang = 'es';
+
+function switchLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('lang' + lang.charAt(0).toUpperCase() + lang.slice(1));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('[data-lang]').forEach(el => {
+    el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+  });
+  document.querySelectorAll('.inline-lang').forEach(el => {
+    el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+  });
+  document.documentElement.lang = lang === 'es' ? 'es' : 'en';
+  localStorage.setItem('jemp-lang', lang);
+}
+
+(function restoreLang() {
+  const saved = localStorage.getItem('jemp-lang');
+  if (saved === 'es' || saved === 'en') switchLang(saved);
+})();
+
+/* ===== COOKIE CONSENT ===== */
+function acceptCookies() {
+  localStorage.setItem('jemp-cookies', '1');
+  document.getElementById('cookieBar').classList.remove('show');
+}
+setTimeout(() => {
+  if (!localStorage.getItem('jemp-cookies')) {
+    document.getElementById('cookieBar').classList.add('show');
+  }
+}, 1500);
+
+/* ===== BACK TO TOP ===== */
+const backBtn = document.getElementById('backToTop');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 400) {
+    backBtn.classList.add('visible');
+  } else {
+    backBtn.classList.remove('visible');
+  }
+});
+
+/* ===== SCROLL ANIMATIONS ===== */
+const animateEls = document.querySelectorAll('.animate');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const animClass = Array.from(el.classList).find(c => c.startsWith('fade') || c === 'scaleIn');
+        if (animClass) {
+          el.style.animationName = 'none';
+          void el.offsetHeight;
+          el.style.animationName = '';
+          el.classList.add(animClass);
+        }
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  animateEls.forEach(el => observer.observe(el));
+} else {
+  animateEls.forEach(el => {
+    el.classList.add('fadeInUp');
+  });
+}
+
+/* ===== NAVBAR LINK ACTIVE STATE ===== */
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    const navbar = document.getElementById('navbarNav');
+    const bsCollapse = bootstrap.Collapse.getInstance(navbar);
+    if (bsCollapse) bsCollapse.hide();
+  });
+});
+</script>
+</body>
+</html>
